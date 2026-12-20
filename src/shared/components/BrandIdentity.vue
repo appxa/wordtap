@@ -7,7 +7,7 @@ const wordmark = computed(() => props.name.endsWith("Tap")
 </script>
 
 <template>
-  <a class="brand-identity brand-home-link" href="https://wordtap.cn" draggable="false">
+  <a class="brand-identity brand-home-link" href="https://appxa.github.io/wordtap/" draggable="false">
     <h1 class="brand-title"><span>{{ wordmark.word }}</span><span class="brand-tap">{{ wordmark.tap }}</span><span class="brand-domain">{{ domain }}</span></h1>
     <p class="brand-tagline">{{ tagline }}</p>
   </a>
