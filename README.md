@@ -6,7 +6,7 @@ WordTap یک ابزار منبع‌باز یادگیری زبان انگلیسی
 
 Open-source English learning with tap-to-read dictionary lookup, pronunciation, vocabulary learning and article typing practice. The interface and dictionary definitions are primarily in Chinese.
 
-**[شروع یادگیری](https://wordtap.cn/)** · [آموزش یادگیری](docs/english-learning-guide.md) · [اجرای محلی](#本地运行) · [گزارش مشکل](https://github.com/hawkhai/wordtap.cn/issues/new/choose)
+**[شروع یادگیری — نسخهٔ فارسی](https://appxa.github.io/wordtap/)** · [آموزش یادگیری](docs/english-learning-guide.md) · [اجرای محلی](#本地运行) · [گزارش مشکل](https://github.com/hawkhai/wordtap.cn/issues/new/choose)
 
 [![Verify](https://github.com/hawkhai/wordtap.cn/actions/workflows/verify.yml/badge.svg)](https://github.com/hawkhai/wordtap.cn/actions/workflows/verify.yml)
 [![Code License: Apache-2.0](https://img.shields.io/badge/Code%20License-Apache--2.0-blue.svg)](LICENSE)
@@ -34,7 +34,7 @@ Open-source English learning with tap-to-read dictionary lookup, pronunciation, 
 
 ## استفادهٔ آنلاین
 
-1. [wordtap.cn](https://wordtap.cn/) را باز کنید؛ نیازی به ثبت‌نام نیست.
+1. [نسخهٔ فارسی](https://appxa.github.io/wordtap/) را باز کنید؛ نیازی به ثبت‌نام نیست.
 2. یک متن درس یا واژه‌نامه انتخاب کنید، یا متن انگلیسی خودتان را وارد/جای‌گذاری کنید.
 3. روی کلمهٔ ناآشنا کلیک کنید تا معنی، آوانگاری و تلفظ را ببینید؛ با بلندگوی ابتدای پاراگراف یا انتهای جمله، کل پاراگراف یا جمله را بشنوید. در موبایل و iPad از کنار عنوانِ خواندن درس انتخاب کنید و از «ابزارهای متن» ویرایش یا تایپ همراه کنید.
 4. با تایپ همراه متن، املا را تمرین کنید؛ «کلمات من» را ببینید و دفعهٔ بعد در همان مرورگر و همان سایت ادامه دهید.
