@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "pephs4-019",
+  "groupId": "pephs4",
+  "unitNo": 5,
+  "sequenceNo": 19,
+  "section": "Using Language",
+  "title": "Kelly Xu’s CV",
+  "jsonPath": "pep-english/lessons/pephs4/019.json",
+  "text": "Kelly Xu\n16 Xinhua Road\nHangzhou\nMobile: 1XX 6616 5555\nEmail: kellyxu888@exmail.cn\nRELEVANT EXPERIENCE\n2019–Present Plan and teach after-school classical calligraphy classes\n• Design classroom activities, provide feedback\n2018–2019 Worked during holidays at local pet shop\n• Cleaned cages, checked and changed flea collars, helped customers\n2017 Visited UK on high school exchange programme\n• Experienced British culture, demonstrated Chinese culture\n2016 Volunteered at local library\n• Assisted librarians in organising children’s library section\nHelped organise city tour for visiting students from Canada\n• Helped manage tour finances and receipts\nEDUCATION\n09.2018–Present Hangzhou XXX Senior High School\n09.2015–07.2018 Hangzhou XXX Junior High School\nSKILLS & QUALIFICATIONS\nPETS 3 English qualification\nCertificate in Chinese Calligraphy\nINTERESTS & ACTIVITIES\nChinese calligraphy\nClassical literature\nTable tennis\nAmateur photography\nDetective novels\nProgramming",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Kelly Xu\n16 Xinhua Road\nHangzhou\nMobile: 1XX 6616 5555\nEmail: kellyxu888@exmail.cn"
+    },
+    {
+      "type": "subheading",
+      "lang": "en",
+      "text": "RELEVANT EXPERIENCE"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "2019–Present Plan and teach after-school classical calligraphy classes"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "• Design classroom activities, provide feedback"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "2018–2019 Worked during holidays at local pet shop"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "• Cleaned cages, checked and changed flea collars, helped customers"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "2017 Visited UK on high school exchange programme"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "• Experienced British culture, demonstrated Chinese culture"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "2016 Volunteered at local library"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "• Assisted librarians in organising children’s library section"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Helped organise city tour for visiting students from Canada"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "• Helped manage tour finances and receipts"
+    },
+    {
+      "type": "subheading",
+      "lang": "en",
+      "text": "EDUCATION"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "09.2018–Present Hangzhou XXX Senior High School"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "09.2015–07.2018 Hangzhou XXX Junior High School"
+    },
+    {
+      "type": "subheading",
+      "lang": "en",
+      "text": "SKILLS & QUALIFICATIONS"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "PETS 3 English qualification"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Certificate in Chinese Calligraphy"
+    },
+    {
+      "type": "subheading",
+      "lang": "en",
+      "text": "INTERESTS & ACTIVITIES"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Chinese calligraphy"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Classical literature"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Table tennis"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Amateur photography"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Detective novels"
+    },
+    {
+      "type": "paragraph",
+      "lang": "en",
+      "text": "Programming"
+    }
+  ],
+  "source": {
+    "publisher": "人民教育出版社",
+    "stage": "高中",
+    "book": "选择性必修第四册",
+    "pageStart": 64,
+    "pageEnd": 64,
+    "extractionMode": "text",
+    "origin": "ChinaTextbook",
+    "contentId": null,
+    "pdfMd5": "6fc94127b322f6f5abff068bef6faa2e",
+    "pdfSize": 12330614,
+    "manualReview": {
+      "method": "visual-line-by-line",
+      "source": "content/pep-english/raw/senior-selective-4.pdf#page=64",
+      "reviewedAt": "2026-07-22",
+      "notes": "Recovered the complete CV in printed section order; excluded the surrounding analysis and writing instructions.",
+      "splitBaselineId": "pephs4-029",
+      "splitIndex": 3,
+      "splitCount": 3
+    }
+  }
+}

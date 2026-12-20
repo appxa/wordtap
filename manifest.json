@@ -1,0 +1,27 @@
+{
+  "name": "WordTap — 英语点读为学习而生",
+  "short_name": "WordTap",
+  "description": "以英语点读为核心的英语学习工具，结合点词查义、音标、听读发音、词汇积累与文章跟打。选择课程或使用自己的材料，学习记录保存在当前浏览器。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "lang": "zh-CN",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./favicon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}
