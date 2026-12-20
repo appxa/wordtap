@@ -4,6 +4,6 @@
     href="https://github.com/hawkhai/wordtap.cn"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="在 GitHub 查看 WordTap 并点 Star（新窗口）"
+    aria-label="مشاهدهٔ WordTap در GitHub و دادن Star (پنجرهٔ جدید)"
   >GitHub · Star <span aria-hidden="true">↗</span></a>
 </template>

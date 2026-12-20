@@ -411,7 +411,7 @@ export async function recordStudyText(text: string): Promise<StudyTextRecord | n
     return null;
   }
   if (normalized.length > maxTextHistoryChars) {
-    throw new Error(siteCopy.historyStore.textTooLong(maxTextHistoryChars.toLocaleString("zh-CN")));
+    throw new Error(siteCopy.historyStore.textTooLong(maxTextHistoryChars.toLocaleString("fa-IR")));
   }
 
   const id = await textHistoryId(normalized);

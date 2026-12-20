@@ -13,13 +13,13 @@ defineEmits<{ autoSpeak: [value: boolean]; autoWord: [value: boolean] }>();
     <label class="study-typing-toggle">
       <input type="checkbox" :checked="autoSpeak" :disabled="speechDisabled"
         @change="$emit('autoSpeak', ($event.target as HTMLInputElement).checked)" />
-      自动朗读新句
+      خوانش خودکار جملهٔ جدید
     </label>
     <label class="study-typing-toggle">
       <input type="checkbox" :checked="autoWord" :disabled="wordSpeechDisabled"
         @change="$emit('autoWord', ($event.target as HTMLInputElement).checked)" />
-      输入后自动朗读下一个单词
+      پس از تایپ، واژهٔ بعدی خودکار خوانده شود
     </label>
-    <span v-if="speechDisabled && wordSpeechDisabled" class="study-typing-hint">语音暂不可用，仍可跟打。</span>
+    <span v-if="speechDisabled && wordSpeechDisabled" class="study-typing-hint">خوانش موقتاً در دسترس نیست؛ تمرین تایپ همچنان ممکن است.</span>
   </div>
 </template>

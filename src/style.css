@@ -13,15 +13,21 @@
 }
 
 :root {
-  --wordtap-reading-font-family: "Itim", "Microsoft YaHei UI", "Segoe UI", Arial, sans-serif;
+  --wordtap-reading-font-family: "Itim", "Vazirmatn", "Segoe UI", Arial, sans-serif;
   --wordtap-reading-font-size: 1.5rem;
   --wordtap-reading-line-height: 2.4rem;
   --wordtap-reading-blank-line-height: 1.2rem;
+  --wt-ui-font-family: "Vazirmatn", "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
   html {
-    font-family: "Microsoft YaHei UI", "Segoe UI", Arial, sans-serif;
+    font-family: "Vazirmatn", "Segoe UI", Arial, sans-serif;
+  }
+
+  [lang="en"], [lang="en-US"], [lang="en-GB"] {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 
   body {

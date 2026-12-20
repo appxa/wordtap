@@ -66,7 +66,7 @@ const emit = defineEmits<{
 const importInput = ref<HTMLInputElement | null>(null);
 
 function statusLabel(status: "not-started" | ExamProgressStatus): string {
-  return status === "completed" ? "已完成" : status === "in-progress" ? "学习中" : "未开始";
+  return status === "completed" ? "تکمیل‌شده" : status === "in-progress" ? "در حال یادگیری" : "شروع نشده";
 }
 
 function categoryChanged(event: Event): void {
@@ -78,14 +78,14 @@ function categoryChanged(event: Event): void {
   <section class="exam-panel" aria-labelledby="exam-panel-title">
     <header class="exam-panel-head">
       <div>
-        <p class="exam-eyebrow">考试内容＋生词复习＋进度记录</p>
-        <h2 id="exam-panel-title">考试学习</h2>
-        <p>考研英语和英语四六级真题集中学习，所有记录只保存在当前浏览器。</p>
+        <p class="exam-eyebrow">محتوای آزمون + مرور واژه‌های جدید + ثبت پیشرفت</p>
+        <h2 id="exam-panel-title">آموزش آزمون</h2>
+        <p>یادگیری متمرکز برگه‌های آزمون کنکور ارشد و CET؛ همهٔ سوابق فقط در مرورگر فعلی ذخیره می‌شود.</p>
       </div>
       <div class="exam-backup-actions">
-        <button type="button" @click="emit('exportData')">导出学习数据</button>
+        <button type="button" @click="emit('exportData')">خروجی داده‌های یادگیری</button>
         <button type="button" :disabled="importing" @click="importInput?.click()">
-          {{ importing ? "正在导入" : "导入学习数据" }}
+          {{ importing ? "در حال وارد کردن" : "وارد کردن داده‌های یادگیری" }}
         </button>
         <input
           ref="importInput"
@@ -104,43 +104,43 @@ function categoryChanged(event: Event): void {
       <span>{{ notice.message }}</span>
     </div>
     <p v-if="!storageAvailable" class="exam-storage-alert" role="alert">
-      本地进度暂时不可用。你仍可打开真题并点读查词，但本次进度不会保存。
+      پیشرفت محلی موقتاً در دسترس نیست. همچنان می‌توانید برگه‌های آزمون را باز کنید و با کلیک واژه‌ها را جست‌وجو کنید، اما پیشرفت این نوبت ذخیره نخواهد شد.
     </p>
 
-    <div class="exam-stats" aria-label="考试学习统计">
-      <article><strong>{{ stats.inProgress }}</strong><span>学习中</span></article>
-      <article><strong>{{ stats.completed }}</strong><span>已完成</span></article>
-      <article><strong>{{ stats.words }}</strong><span>考试生词</span></article>
+    <div class="exam-stats" aria-label="آمار یادگیری آزمون">
+      <article><strong>{{ stats.inProgress }}</strong><span>در حال یادگیری</span></article>
+      <article><strong>{{ stats.completed }}</strong><span>تکمیل‌شده</span></article>
+      <article><strong>{{ stats.words }}</strong><span>واژه‌های آزمون</span></article>
     </div>
 
-    <nav class="exam-subnav" aria-label="考试面板">
-      <button type="button" :class="{ active: subView === 'papers' }" @click="emit('update:subView', 'papers')">真题与进度</button>
-      <button type="button" :class="{ active: subView === 'words' }" @click="emit('update:subView', 'words')">考试生词</button>
+    <nav class="exam-subnav" aria-label="پنل آزمون">
+      <button type="button" :class="{ active: subView === 'papers' }" @click="emit('update:subView', 'papers')">برگه‌ها و پیشرفت</button>
+      <button type="button" :class="{ active: subView === 'words' }" @click="emit('update:subView', 'words')">واژه‌های آزمون</button>
     </nav>
 
-    <div v-if="loading" class="exam-empty">正在载入考试目录…</div>
+    <div v-if="loading" class="exam-empty">در حال بارگذاری فهرست آزمون‌ها…</div>
 
     <template v-else-if="subView === 'papers'">
       <section v-if="recent.length" class="exam-recent" aria-labelledby="exam-recent-title">
-        <h3 id="exam-recent-title">继续学习</h3>
+        <h3 id="exam-recent-title">ادامهٔ یادگیری</h3>
         <div class="exam-recent-list">
           <button v-for="record in recent" :key="record.key" type="button" @click="emit('openPaper', record)">
-            <span>{{ record.title }}</span><small>{{ statusLabel(record.status) }} · 打开 {{ record.openCount }} 次</small>
+            <span>{{ record.title }}</span><small>{{ statusLabel(record.status) }} · بازشده {{ record.openCount }} بار</small>
           </button>
         </div>
       </section>
 
       <div class="exam-filters">
-        <input :value="search" type="search" placeholder="搜索年份或试卷" aria-label="搜索试卷" @input="emit('update:search', ($event.target as HTMLInputElement).value)">
-        <select :value="category" aria-label="考试分类" @change="categoryChanged">
-          <option value="all">全部考试</option><option value="e1">考研英语一</option><option value="e2">考研英语二</option><option value="cet4">英语四级</option><option value="cet6">英语六级</option>
+        <input :value="search" type="search" placeholder="جستجوی سال یا برگهٔ آزمون" aria-label="جستجوی برگهٔ آزمون" @input="emit('update:search', ($event.target as HTMLInputElement).value)">
+        <select :value="category" aria-label="دسته‌بندی آزمون" @change="categoryChanged">
+          <option value="all">همهٔ آزمون‌ها</option><option value="e1">کنکور ارشد (۱)</option><option value="e2">کنکور ارشد (۲)</option><option value="cet4">CET-4</option><option value="cet6">CET-6</option>
         </select>
-        <select :value="statusFilter" aria-label="学习状态" @change="emit('update:statusFilter', ($event.target as HTMLSelectElement).value as ExamStatusFilter)">
-          <option value="all">全部状态</option><option value="not-started">未开始</option><option value="in-progress">学习中</option><option value="completed">已完成</option>
+        <select :value="statusFilter" aria-label="وضعیت یادگیری" @change="emit('update:statusFilter', ($event.target as HTMLSelectElement).value as ExamStatusFilter)">
+          <option value="all">همهٔ وضعیت‌ها</option><option value="not-started">شروع نشده</option><option value="in-progress">در حال یادگیری</option><option value="completed">تکمیل‌شده</option>
         </select>
       </div>
 
-      <div v-if="!papers.length" class="exam-empty">没有符合条件的试卷。</div>
+      <div v-if="!papers.length" class="exam-empty">برگهٔ آزمونی مطابق شرایط یافت نشد.</div>
       <div v-else class="exam-paper-list">
         <article v-for="paper in papers" :key="`${paper.course}:${paper.id}`" class="exam-paper-row">
           <div>
@@ -149,9 +149,9 @@ function categoryChanged(event: Event): void {
           </div>
           <span class="exam-status" :data-status="paperStatus(paper)">{{ statusLabel(paperStatus(paper)) }}</span>
           <div class="exam-row-actions">
-            <button type="button" class="primary" @click="emit('openPaper', paper)">{{ paperStatus(paper) === "not-started" ? "开始学习" : "继续学习" }}</button>
-            <button v-if="paperStatus(paper) !== 'completed'" type="button" @click="emit('completePaper', paper)">标记完成</button>
-            <button v-else type="button" @click="emit('resetPaper', paper)">重置进度</button>
+            <button type="button" class="primary" @click="emit('openPaper', paper)">{{ paperStatus(paper) === "not-started" ? "شروع یادگیری" : "ادامهٔ یادگیری" }}</button>
+            <button v-if="paperStatus(paper) !== 'completed'" type="button" @click="emit('completePaper', paper)">علامت‌گذاری به‌عنوان تکمیل‌شده</button>
+            <button v-else type="button" @click="emit('resetPaper', paper)">بازنشانی پیشرفت</button>
           </div>
         </article>
       </div>
@@ -159,35 +159,35 @@ function categoryChanged(event: Event): void {
 
     <template v-else>
       <div class="exam-filters exam-word-filters">
-        <input :value="wordSearch" type="search" placeholder="搜索单词、释义或原句" aria-label="搜索考试生词" @input="emit('update:wordSearch', ($event.target as HTMLInputElement).value)">
-        <select :value="category" aria-label="考试分类" @change="categoryChanged">
-          <option value="all">全部考试</option><option value="e1">考研英语一</option><option value="e2">考研英语二</option><option value="cet4">英语四级</option><option value="cet6">英语六级</option>
+        <input :value="wordSearch" type="search" placeholder="جستجوی واژه، معنی یا جملهٔ اصلی" aria-label="جستجوی واژه‌های آزمون" @input="emit('update:wordSearch', ($event.target as HTMLInputElement).value)">
+        <select :value="category" aria-label="دسته‌بندی آزمون" @change="categoryChanged">
+          <option value="all">همهٔ آزمون‌ها</option><option value="e1">کنکور ارشد (۱)</option><option value="e2">کنکور ارشد (۲)</option><option value="cet4">CET-4</option><option value="cet6">CET-6</option>
         </select>
-        <select :value="wordStateFilter" aria-label="复习状态" @change="emit('update:wordStateFilter', ($event.target as HTMLSelectElement).value as 'all' | ExamReviewState)">
-          <option value="learning">待复习</option><option value="known">已认识</option><option value="all">全部生词</option>
+        <select :value="wordStateFilter" aria-label="وضعیت مرور" @change="emit('update:wordStateFilter', ($event.target as HTMLSelectElement).value as 'all' | ExamReviewState)">
+          <option value="learning">در انتظار مرور</option><option value="known">آشنا</option><option value="all">همهٔ واژه‌های جدید</option>
         </select>
-        <select :value="wordLessonFilter" aria-label="来源试卷" @change="emit('update:wordLessonFilter', ($event.target as HTMLSelectElement).value)">
-          <option value="all">全部试卷</option><option v-for="option in lessonOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+        <select :value="wordLessonFilter" aria-label="برگهٔ منبع" @change="emit('update:wordLessonFilter', ($event.target as HTMLSelectElement).value)">
+          <option value="all">همهٔ برگه‌ها</option><option v-for="option in lessonOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
         </select>
       </div>
-      <div class="exam-display-toggle" aria-label="生词显示方式">
-        <button type="button" :class="{ active: wordDisplay === 'list' }" @click="emit('update:wordDisplay', 'list')">列表</button>
-        <button type="button" :class="{ active: wordDisplay === 'cards' }" @click="emit('update:wordDisplay', 'cards')">卡片</button>
+      <div class="exam-display-toggle" aria-label="نحوهٔ نمایش واژه‌های جدید">
+        <button type="button" :class="{ active: wordDisplay === 'list' }" @click="emit('update:wordDisplay', 'list')">فهرست</button>
+        <button type="button" :class="{ active: wordDisplay === 'cards' }" @click="emit('update:wordDisplay', 'cards')">کارت</button>
       </div>
-      <div v-if="!words.length" class="exam-empty">还没有符合条件的考试生词。打开一套真题并点击生词后，它会出现在这里。</div>
+      <div v-if="!words.length" class="exam-empty">هنوز واژهٔ جدیدی مطابق شرایط یافت نشد. پس از باز کردن یک برگهٔ آزمون و کلیک روی واژه‌های جدید، اینجا ظاهر می‌شوند.</div>
       <div v-else :class="wordDisplay === 'cards' ? 'exam-word-cards' : 'exam-word-list'">
         <article v-for="record in words" :key="record.key" class="exam-word-item">
           <button class="exam-word-main" type="button" :aria-expanded="revealedWordKey === record.key" @click="emit('toggleWord', record)">
-            <strong>{{ record.word }}</strong><span>{{ record.lessonTitle }}</span><small>遇到 {{ record.count }} 次 · {{ record.reviewState === "known" ? "已认识" : "待复习" }}</small>
+            <strong>{{ record.word }}</strong><span>{{ record.lessonTitle }}</span><small>برخورد {{ record.count }} بار · {{ record.reviewState === "known" ? "آشنا" : "در انتظار مرور" }}</small>
           </button>
           <div v-if="revealedWordKey === record.key" class="exam-word-detail">
-            <p class="exam-word-meaning">{{ record.meaning || "暂无释义" }}</p>
+            <p class="exam-word-meaning">{{ record.meaning || "فعلاً معنی‌ای ثبت نشده است" }}</p>
             <p v-if="record.context" lang="en">{{ record.context }}</p>
           </div>
           <div class="exam-row-actions">
-            <button type="button" class="primary" @click="emit('setWordState', record, 'known')">认识</button>
-            <button type="button" @click="emit('setWordState', record, 'learning')">再看</button>
-            <button type="button" @click="emit('openWord', record)">回到试卷</button>
+            <button type="button" class="primary" @click="emit('setWordState', record, 'known')">آشناست</button>
+            <button type="button" @click="emit('setWordState', record, 'learning')">مرور دوباره</button>
+            <button type="button" @click="emit('openWord', record)">بازگشت به برگهٔ آزمون</button>
           </div>
         </article>
       </div>

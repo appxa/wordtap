@@ -11,31 +11,31 @@
     {
       "id": "pephe1",
       "stage": "senior",
-      "title": "选修第一册",
+      "title": "کتاب انتخابی ۱",
       "reason": "source-unavailable"
     },
     {
       "id": "pephe2",
       "stage": "senior",
-      "title": "选修第二册",
+      "title": "کتاب انتخابی ۲",
       "reason": "source-unavailable"
     },
     {
       "id": "pephe3",
       "stage": "senior",
-      "title": "选修第三册",
+      "title": "کتاب انتخابی ۳",
       "reason": "source-unavailable"
     },
     {
       "id": "pephg",
       "stage": "senior",
-      "title": "英语语法与词汇",
+      "title": "دستور زبان و واژگان انگلیسی",
       "reason": "source-unavailable"
     },
     {
       "id": "pephw",
       "stage": "senior",
-      "title": "英语写作",
+      "title": "نگارش انگلیسی",
       "reason": "source-unavailable"
     }
   ],
@@ -43,10 +43,10 @@
     {
       "id": "pepj7a",
       "stage": "junior",
-      "stageTitle": "初中",
+      "stageTitle": "متوسطه اول",
       "bookOrder": 1,
-      "title": "七年级上册",
-      "subtitle": "人教版初中英语",
+      "title": "پایه هفتم – جلد اول",
+      "subtitle": "انگلیسی PEP – متوسطه اول",
       "sourceStatus": "available",
       "lessonCount": 4,
       "lessons": [
@@ -91,10 +91,10 @@
     {
       "id": "pepj7b",
       "stage": "junior",
-      "stageTitle": "初中",
+      "stageTitle": "متوسطه اول",
       "bookOrder": 2,
-      "title": "七年级下册",
-      "subtitle": "人教版初中英语",
+      "title": "پایه هفتم – جلد دوم",
+      "subtitle": "انگلیسی PEP – متوسطه اول",
       "sourceStatus": "available",
       "lessonCount": 11,
       "lessons": [
@@ -202,10 +202,10 @@
     {
       "id": "pepj8a",
       "stage": "junior",
-      "stageTitle": "初中",
+      "stageTitle": "متوسطه اول",
       "bookOrder": 3,
-      "title": "八年级上册",
-      "subtitle": "人教版初中英语",
+      "title": "پایه هشتم – جلد اول",
+      "subtitle": "انگلیسی PEP – متوسطه اول",
       "sourceStatus": "available",
       "lessonCount": 13,
       "lessons": [
@@ -331,10 +331,10 @@
     {
       "id": "pepj8b",
       "stage": "junior",
-      "stageTitle": "初中",
+      "stageTitle": "متوسطه اول",
       "bookOrder": 4,
-      "title": "八年级下册",
-      "subtitle": "人教版初中英语",
+      "title": "پایه هشتم – جلد دوم",
+      "subtitle": "انگلیسی PEP – متوسطه اول",
       "sourceStatus": "available",
       "lessonCount": 19,
       "lessons": [
@@ -514,10 +514,10 @@
     {
       "id": "pepj9",
       "stage": "junior",
-      "stageTitle": "初中",
+      "stageTitle": "متوسطه اول",
       "bookOrder": 5,
-      "title": "九年级全一册",
-      "subtitle": "人教版初中英语",
+      "title": "پایه نهم – کامل",
+      "subtitle": "انگلیسی PEP – متوسطه اول",
       "sourceStatus": "available",
       "lessonCount": 38,
       "lessons": [
@@ -868,10 +868,10 @@
     {
       "id": "pephr1",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 1,
-      "title": "必修第一册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری ۱",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 37,
       "lessons": [
@@ -1213,10 +1213,10 @@
     {
       "id": "pephr2",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 2,
-      "title": "必修第二册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری ۲",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 28,
       "lessons": [
@@ -1477,10 +1477,10 @@
     {
       "id": "pephr3",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 3,
-      "title": "必修第三册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری ۳",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 31,
       "lessons": [
@@ -1768,10 +1768,10 @@
     {
       "id": "pephs1",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 4,
-      "title": "选择性必修第一册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری انتخابی ۱",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 28,
       "lessons": [
@@ -2032,10 +2032,10 @@
     {
       "id": "pephs2",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 5,
-      "title": "选择性必修第二册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری انتخابی ۲",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 24,
       "lessons": [
@@ -2260,10 +2260,10 @@
     {
       "id": "pephs3",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 6,
-      "title": "选择性必修第三册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری انتخابی ۳",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 35,
       "lessons": [
@@ -2587,10 +2587,10 @@
     {
       "id": "pephs4",
       "stage": "senior",
-      "stageTitle": "高中",
+      "stageTitle": "متوسطه دوم",
       "bookOrder": 7,
-      "title": "选择性必修第四册",
-      "subtitle": "人教版高中英语",
+      "title": "کتاب اجباری انتخابی ۴",
+      "subtitle": "انگلیسی PEP – متوسطه دوم",
       "sourceStatus": "available",
       "lessonCount": 45,
       "lessons": [

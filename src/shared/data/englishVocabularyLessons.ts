@@ -73,17 +73,17 @@ export function resolveEnglishVocabularyLesson(groups: EnglishVocabularyGroup[],
 
 function readingEntry(entry: VocabularyEntry): string {
   const lines = [entry.word];
-  const phonetics = ([['uk', '英'], ['us', '美']] as const)
+  const phonetics = ([['uk', 'بریتانیایی'], ['us', 'آمریکایی']] as const)
     .filter(([key]) => entry[key]?.trim())
     .map(([key, label]) => `${label} /${entry[key]!.trim().replace(/^\/+|\/+$/g, '')}/`);
-  if (phonetics.length) lines.push(`音标：${phonetics.join('  ')}`);
+  if (phonetics.length) lines.push(`آوانگاری: ${phonetics.join('  ')}`);
   for (const item of entry.translations ?? []) {
     const kind = item.type?.trim() ?? '';
     lines.push((kind ? `${kind.replace(/\.+$/, '')}. ` : '') + item.translation);
   }
-  for (const item of entry.phrases ?? []) lines.push(`短语：${item.phrase}${item.translation ? ` — ${item.translation}` : ''}`);
+  for (const item of entry.phrases ?? []) lines.push(`عبارت: ${item.phrase}${item.translation ? ` — ${item.translation}` : ''}`);
   for (const item of entry.sentences ?? []) {
-    if (item.sentence) lines.push(`例句：${item.sentence}`);
+    if (item.sentence) lines.push(`مثال: ${item.sentence}`);
     if (item.translation) lines.push(item.translation);
   }
   return lines.join('\n');
@@ -112,11 +112,11 @@ export async function loadEnglishVocabularyLesson(path: string): Promise<English
       title: `${entries[0].word} — ${entries.at(-1)!.word}`, wordCount: entries.length, entries, typingText,
       ...(lesson.source ? { source: { ...lesson.source, lineStart: (oldNumber - 1) * 20 + 1,
         lineEnd: (oldNumber - 1) * 20 + entries.length } } : {}),
-      text: `英语词汇 · ${lesson.groupTitle} · 第 ${oldNumber} 单元\n\n${entries.map(readingEntry).join('\n\n')}` };
+      text: `واژگان انگلیسی · ${lesson.groupTitle} · واحد ${oldNumber}\n\n${entries.map(readingEntry).join('\n\n')}` };
   }
   return lesson;
 }
 export function vocabularySelection(detail: EnglishVocabularyLesson): CourseLessonSelection {
   return { course: "english-vocabulary", id: detail.id, path: detail.jsonPath,
-    title: `${detail.groupTitle} · 第 ${detail.unitNo} 单元 · ${detail.title}`, text: detail.text };
+    title: `${detail.groupTitle} · واحد ${detail.unitNo} · ${detail.title}`, text: detail.text };
 }

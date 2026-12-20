@@ -19,8 +19,8 @@
   "volumes": [
     {
       "id": "volume1",
-      "title": "上册译文",
-      "subtitle": "10/10 篇双语文章",
+      "title": "ترجمه جلد اول",
+      "subtitle": "10 از 10 مقاله دوزبانه",
       "lessonCount": 10,
       "expectedLessonCount": 10,
       "missingUnitNos": [],
@@ -120,8 +120,8 @@
     },
     {
       "id": "volume2",
-      "title": "下册译文",
-      "subtitle": "10/10 篇双语文章",
+      "title": "ترجمه جلد دوم",
+      "subtitle": "10 از 10 مقاله دوزبانه",
       "lessonCount": 10,
       "expectedLessonCount": 10,
       "missingUnitNos": [],
@@ -221,8 +221,8 @@
     },
     {
       "id": "reading-writing-translation",
-      "title": "读写译教程",
-      "subtitle": "20/20 篇课文 · 李知宇主编",
+      "title": "آموزش خواندن، نوشتن و ترجمه",
+      "subtitle": "20 از 20 درس · تالیف لی ژی‌یو",
       "lessonCount": 20,
       "expectedLessonCount": 20,
       "missingUnitNos": [],

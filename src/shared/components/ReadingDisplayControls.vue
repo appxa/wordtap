@@ -17,19 +17,19 @@ defineEmits<{ 'update:modelValue': [mode: ReadingDisplayMode]; retry: [] }>();
       <label v-if="showModes && showToggle" class="study-phonetic-toggle">
         <input type="checkbox" :checked="modelValue !== 'original'"
           @change="$emit('update:modelValue', ($event.target as HTMLInputElement).checked ? 'annotated' : 'original')" />
-        显示音标
+        نمایش آوانگاری
       </label>
       <slot name="actions" />
     </div>
     <div role="status" aria-live="polite" aria-atomic="true"><p v-if="speechNotice" class="study-speech-notice">{{ speechNotice }}</p></div>
     <div v-if="showModes && modelValue !== 'original'" class="study-phonetic-notice">
-      <p>词典音标供认读参考，实际朗读可能不同。</p>
+      <p>آوانگاری واژه‌نامه صرفاً برای مرجع خواندن است؛ خوانش واقعی ممکن است متفاوت باشد.</p>
       <p role="status" aria-live="polite">
-        <span v-if="counts.loading">正在加载 {{ counts.loading }} 个词的音标。 </span>
-        <span v-if="counts.missing">{{ counts.missing }} 个不同单词暂无音标，已保留原词。 </span>
-        <span v-if="counts.error">{{ counts.error }} 个不同单词音标加载失败。 </span>
+        <span v-if="counts.loading">در حال بارگذاری آوانگاری {{ counts.loading }} واژه. </span>
+        <span v-if="counts.missing">{{ counts.missing }} واژهٔ متفاوت فعلاً آوانگاری ندارند و به شکل اصلی نگه داشته شدند. </span>
+        <span v-if="counts.error">بارگذاری آوانگاری {{ counts.error }} واژهٔ متفاوت ناموفق بود. </span>
       </p>
-      <button v-if="counts.error" type="button" class="study-button" :disabled="counts.loading > 0" @click="$emit('retry')">重试音标加载</button>
+      <button v-if="counts.error" type="button" class="study-button" :disabled="counts.loading > 0" @click="$emit('retry')">تلاش مجدد برای بارگذاری آوانگاری</button>
     </div>
   </div>
 </template>

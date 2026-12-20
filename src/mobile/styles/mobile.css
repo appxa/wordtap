@@ -1,5 +1,5 @@
-/* 移动壳布局与共享组件的窄屏适配 */
-/* 按 RESPONSIVE_GUIDE.md 断点标准表：420px, 520px, 640px, 768px, 1023px */
+/* چیدمان پوستهٔ موبایل و سازگاری کامپوننت‌های مشترک با صفحهٔ باریک */
+/* بر اساس جدول نقاط شکست RESPONSIVE_GUIDE.md: 420px, 520px, 640px, 768px, 1023px */
 
 .study-shell.study-mobile-shell {
   --wt-mobile-page-inset: 16px;
@@ -431,7 +431,7 @@
   white-space: normal;
 }
 
-/* 420px: 超窄屏 logo/title 缩小 */
+/* 420px: کوچک‌شدن لوگو/عنوان در صفحهٔ فوق‌باریک */
 @media (max-width: 420px) {
   .brand-lockup {
     gap: clamp(0.5rem, 2.5vw, 0.7rem);
@@ -451,7 +451,7 @@
   }
 }
 
-/* 520px: 下载栏精简 */
+/* 520px: فشرده‌شدن نوار دانلود */
 @media (max-width: 520px) {
   .study-top-download-inner {
     min-height: 2.35rem;
@@ -474,7 +474,7 @@
   }
 }
 
-/* 520px: 导航全宽、按钮缩小 */
+/* 520px: ناوبری تمام‌عرض و کوچک‌شدن دکمه‌ها */
 @media (max-width: 520px) {
   .study-nav {
     width: 100%;
@@ -488,7 +488,7 @@
   }
 }
 
-/* 520px: IPA 网格紧凑 */
+/* 520px: شبکهٔ IPA فشرده */
 @media (max-width: 520px) {
   .ipa-grid {
     grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
@@ -504,7 +504,7 @@
   }
 }
 
-/* 640px: 缓存工具竖排 */
+/* 640px: ابزارهای کش به‌صورت ستونی */
 @media (max-width: 640px) {
   .study-cache-tools {
     align-items: stretch;
@@ -512,7 +512,7 @@
   }
 }
 
-/* 768px 以下: 复习行单列 */
+/* زیر 768px: ردیف مرور تک‌ستونی */
 @media (max-width: 767px) {
   .study-review-row {
     grid-template-columns: minmax(0, 1fr);
@@ -523,7 +523,7 @@
   }
 }
 
-/* 1023px: 移动端单词卡片不挂住、不限高 */
+/* 1023px: کارت واژهٔ موبایل بدون چسبندگی و محدودیت ارتفاع */
 @media (max-width: 1023px) {
   .study-word-card {
     position: static;

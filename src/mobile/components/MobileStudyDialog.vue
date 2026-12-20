@@ -68,7 +68,7 @@ onUnmounted(() => {
         <h2 :id="titleId" :tabindex="focusTitle ? -1 : undefined" :autofocus="focusTitle">{{ title }}</h2>
         <button type="button" class="study-button"
           :class="closeLabel ? 'study-button-primary' : 'study-mobile-quiet-action study-mobile-end-action'"
-          @click="open = false">{{ closeLabel ?? "关闭" }}</button>
+          @click="open = false">{{ closeLabel ?? "بستن" }}</button>
       </header>
       <div class="study-mobile-dialog-body">
         <slot />

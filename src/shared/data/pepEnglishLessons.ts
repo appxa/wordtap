@@ -5,7 +5,7 @@ export interface PepEnglishLessonSummary {
   id: string; groupId: string; unitNo: number; sequenceNo: number; section: string; title: string; jsonPath: string;
 }
 export interface PepEnglishGroup {
-  id: string; stage: "junior" | "senior"; stageTitle: "初中" | "高中"; bookOrder: number;
+  id: string; stage: "junior" | "senior"; stageTitle: "متوسطه اول" | "متوسطه دوم"; bookOrder: number;
   title: string; subtitle: string; sourceStatus: "available"; lessonCount: number; lessons: PepEnglishLessonSummary[];
 }
 export interface PepEnglishManifest {

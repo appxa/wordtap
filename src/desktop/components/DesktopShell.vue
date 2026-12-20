@@ -169,24 +169,24 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
             >
             <BrandIdentity :name="copy.brand.name" :domain="copy.brand.domain" :tagline="copy.template.brandTagline" />
           </div>
-          <nav class="study-course-links" aria-label="英语课程目录">
-            <a :href="pepEnglishUrl">初中英语</a>
-            <a :href="pepEnglishUrl">高中英语</a>
-            <a v-if="collegeEnglishAvailable" :href="collegeEnglishUrl">大学英语</a>
-            <a :href="postgraduateUrl">研究生英语</a>
-            <a :href="vocabularyUrl">英语词汇</a>
-            <a :href="cetUrl">英语四六级</a>
-            <a :href="kaoyanEnglishUrl">考研英语</a>
+          <nav class="study-course-links" aria-label="فهرست دوره‌های انگلیسی">
+            <a :href="pepEnglishUrl">انگلیسی متوسطه اول</a>
+            <a :href="pepEnglishUrl">انگلیسی متوسطه دوم</a>
+            <a v-if="collegeEnglishAvailable" :href="collegeEnglishUrl">انگلیسی دانشگاهی</a>
+            <a :href="postgraduateUrl">انگلیسی تحصیلات تکمیلی</a>
+            <a :href="vocabularyUrl">واژگان انگلیسی</a>
+            <a :href="cetUrl">چهار و شش (CET)</a>
+            <a :href="kaoyanEnglishUrl">انگلیسی کنکور ارشد</a>
             <button
               type="button"
               class="study-course-exam-entry"
               :aria-current="activeView === 'exam' ? 'page' : undefined"
               @click="setActiveView('exam')"
             >
-              考试学习
+              آموزش آزمون
             </button>
-            <a :href="nceUrl">新概念英语</a>
-            <a :href="shuimuUrl">水木英语</a>
+            <a :href="nceUrl">انگلیسی نیو کانسپت</a>
+            <a :href="shuimuUrl">انگلیسی شویمو</a>
           </nav>
         </div>
         <div class="study-header-actions">
@@ -466,10 +466,10 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
                   class="study-input-url-hint"
                   :class="{ 'study-input-url-hint-active': activeCourseLesson }"
                   :disabled="!activeCourseLesson"
-                  :title="activeCourseLesson ? activeCourseLesson.url : '选择课程文章后生成网址'"
+                  :title="activeCourseLesson ? activeCourseLesson.url : 'پس از انتخاب درس، پیوند ساخته می‌شود'"
                   @click="copyActiveCourseLessonUrl"
                 >
-                  {{ lessonShareUrlCopied ? "已复制" : "网址" }}
+                  {{ lessonShareUrlCopied ? "کپی شد" : "پیوند" }}
                 </button>
               </div>
               <textarea
@@ -492,14 +492,14 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
                 id="study-title"
                 class="study-panel-title text-base font-semibold"
               >
-                {{ typingActive ? '文章跟打' : copy.template.readerTitle }}
+                {{ typingActive ? 'تمرین تایپ مقاله' : copy.template.readerTitle }}
               </h2>
               <span
                 class="study-count text-sm"
                 data-testid="word-count"
                 :aria-live="typingActive ? 'polite' : 'off'"
               >
-                <template v-if="typingActive">已完成 {{ typingCompletedCount }} / {{ typingSentences.length }} 句</template>
+                <template v-if="typingActive">تکمیل‌شده {{ typingCompletedCount }} / {{ typingSentences.length }} جمله</template>
                 <template v-else>{{ wordCountLabel }}</template>
               </span>
             </div>
@@ -517,7 +517,7 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
                     type="button"
                     class="study-button study-button-primary study-fulltext-button"
                     :disabled="fullTextSpeechDisabled && !isFullTextSpeaking"
-                    :title="fullTextSpeechDisabled && !isFullTextSpeaking ? copy.status.fullTextSpeechUnavailable : fullTextSpeechWaiting ? '点击可暂停准备中的朗读' : undefined"
+                    :title="fullTextSpeechDisabled && !isFullTextSpeaking ? copy.status.fullTextSpeechUnavailable : fullTextSpeechWaiting ? 'برای توقف خوانش در حال آماده‌سازی کلیک کنید' : undefined"
                     @click="readFullText()"
                   >
                     <span v-if="fullTextSpeechWaiting" class="study-speech-spinner" aria-hidden="true"></span>
@@ -533,7 +533,7 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
                   </button>
                   <button type="button" class="study-button" :disabled="typingLoading"
                     :class="{ 'study-button-primary': typingActive }" @click="typingActive ? closeTyping() : startArticleTyping()">
-                    {{ typingLoading ? '正在准备…' : typingActive ? '退出跟打' : '文章跟打' }}
+                    {{ typingLoading ? 'در حال آماده‌سازی…' : typingActive ? 'خروج از تمرین تایپ' : 'تمرین تایپ مقاله' }}
                   </button>
                 </div>
               </template>
@@ -908,30 +908,30 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
       </div>
       <div class="study-icp">
         <template v-if="collegeEnglishAvailable">
-          <a class="study-link" :href="collegeEnglishUrl">大学英语</a>
+          <a class="study-link" :href="collegeEnglishUrl">انگلیسی دانشگاهی</a>
           <span class="study-icp-sep">·</span>
         </template>
-        <a class="study-link" :href="pepEnglishUrl">人教英语</a>
+        <a class="study-link" :href="pepEnglishUrl">انگلیسی پپ</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="postgraduateUrl">研究生英语</a>
+        <a class="study-link" :href="postgraduateUrl">انگلیسی تحصیلات تکمیلی</a>
         <span>·</span>
-        <a class="study-link" :href="vocabularyUrl">英语词汇</a>
+        <a class="study-link" :href="vocabularyUrl">واژگان انگلیسی</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="cetUrl">英语四六级</a>
+        <a class="study-link" :href="cetUrl">چهار و شش (CET)</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="kaoyanEnglishUrl">考研英语</a>
-        <a class="study-link" :href="examUrl">考试学习</a>
+        <a class="study-link" :href="kaoyanEnglishUrl">انگلیسی کنکور ارشد</a>
+        <a class="study-link" :href="examUrl">آموزش آزمون</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="nceUrl">新概念英语</a>
+        <a class="study-link" :href="nceUrl">انگلیسی نیو کانسپت</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="shuimuUrl">水木英语</a>
+        <a class="study-link" :href="shuimuUrl">انگلیسی شویمو</a>
         <span class="study-icp-sep">·</span>
         <a
           class="study-link"
           href="https://omniscient-house-4e0.notion.site/385148a126c1807bb8dcc63bab2ea096"
           target="_blank"
           rel="noopener noreferrer"
-        >高级软件工程</a>
+        >مهندسی نرم‌افزار پیشرفته</a>
         <span class="study-icp-sep">·</span>
         <button
           type="button"
@@ -946,7 +946,7 @@ function handleCourseLessonSelect(selection: CourseLessonSelection): void {
           href="https://github.com/hawkhai/wordtap.cn"
           target="_blank"
           rel="noopener noreferrer"
-        >本项目源码</a>
+        >کد منبع پروژه</a>
         <span class="study-icp-sep">·</span>
         {{ copy.template.icp }}
       </div>

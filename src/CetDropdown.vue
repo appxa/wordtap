@@ -49,7 +49,7 @@ async function selectLesson(group: CetGroup, lesson: CetLessonSummary): Promise<
     close();
   } catch (error) {
     console.warn("Unable to load CET paper", error);
-    errorMessage.value = "真题暂时无法加载";
+    errorMessage.value = "برگه‌های آزمون موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -62,7 +62,7 @@ onMounted(() => {
   document.addEventListener("mousedown", handleClickOutside);
   void loadCetManifest().then((manifest) => { groups.value = manifest.groups; syncGroups(manifest.groups.map((group) => group.id)); }).catch((error: unknown) => {
     console.warn("Unable to load CET manifest", error);
-    errorMessage.value = "四六级目录暂时无法加载";
+    errorMessage.value = "فهرست CET موقتاً قابل بارگذاری نیست";
   });
 });
 onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutside));
@@ -71,7 +71,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
 <template>
   <div class="nce-dropdown" data-course-dropdown="cet">
     <button type="button" class="study-button" :class="{ 'nce-button-active': open }" :aria-expanded="open" @click="toggle">
-      英语四六级 <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
+      چهار و شش (CET) <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
     </button>
     <div v-if="open" class="nce-panel" @click.stop>
       <div class="nce-book-tabs">
@@ -79,14 +79,14 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
           {{ group.title }} <span class="nce-book-tab-count">{{ group.lessonCount }}</span>
         </button>
       </div>
-      <input v-model="searchQuery" type="search" class="nce-search" placeholder="搜索年份、月份或套数..." spellcheck="false" @click.stop>
+      <input v-model="searchQuery" type="search" class="nce-search" placeholder="جستجوی سال، ماه یا شماره سری…" spellcheck="false" @click.stop>
       <div ref="listElement" class="nce-list" @scroll="rememberScroll">
         <p v-if="errorMessage" class="nce-empty">{{ errorMessage }}</p>
         <button v-for="lesson in filteredLessons" :key="lesson.id" type="button" class="nce-item" :class="{ 'nce-item-last-selected': selectedLessonId === lesson.id }" :data-lesson-id="lesson.id" :aria-current="selectedLessonId === lesson.id ? 'true' : undefined" :disabled="Boolean(loadingLessonId)" @click="selectLesson(activeGroup, lesson)">
           <span class="nce-num">{{ lesson.year }}</span>
-          <span class="nce-title">{{ lesson.title }}<small> · {{ lesson.pageCount }} 页</small></span>
+          <span class="nce-title">{{ lesson.title }}<small> · {{ lesson.pageCount }} صفحه</small></span>
         </button>
-        <p v-if="!errorMessage && filteredLessons.length === 0" class="nce-empty">{{ groups.length ? "没有匹配的真题" : "正在加载四六级目录..." }}</p>
+        <p v-if="!errorMessage && filteredLessons.length === 0" class="nce-empty">{{ groups.length ? "هیچ برگه آزمونی یافت نشد" : "در حال بارگذاری فهرست CET…" }}</p>
       </div>
     </div>
   </div>

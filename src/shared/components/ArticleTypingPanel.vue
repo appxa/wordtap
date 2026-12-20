@@ -55,14 +55,14 @@ function charClass(index: number): string {
 }
 
 const statusText = computed(() => {
-  if (composing.value) return "请切换到英文键盘，确认输入后继续。";
+  if (composing.value) return "لطفاً به صفحه‌کلید انگلیسی تغییر دهید و پس از تأیید ورودی ادامه دهید.";
   const { firstError, expected, actual, ready } = feedback.value;
   if (firstError >= 0) return expected[firstError] === undefined
-    ? `多输入了 ${actual.length - expected.length} 个英文字母，请删除。`
-    : `第 ${firstError + 1} 个英文字母应为“${expected[firstError]}”，当前是“${actual[firstError]}”。`;
-  if (ready) return `输入正确，按 Enter ${lastSentence.value ? "完成练习" : "继续下一句"}。`;
-  if (submittedEarly.value) return "本句还没输完，请继续输入。";
-  return "只校验英文字母，不区分大小写；输完按 Enter 继续。";
+    ? `به تعداد ${actual.length - expected.length} حرف انگلیسی اضافی وارد کرده‌اید؛ لطفاً حذف کنید.`
+    : `حرف انگلیسی ${firstError + 1} باید «${expected[firstError]}» باشد، اما اکنون «${actual[firstError]}» است.`;
+  if (ready) return `ورودی درست است؛ Enter را برای ${lastSentence.value ? "پایان تمرین" : "جملهٔ بعدی"} بزنید.`;
+  if (submittedEarly.value) return "این جمله هنوز کامل نشده؛ لطفاً ادامه دهید.";
+  return "فقط حروف انگلیسی بررسی می‌شوند و بزرگی/کوچکی حروف مهم نیست؛ پس از پایان، Enter را بزنید.";
 });
 
 function resizeInput(): void {
@@ -137,60 +137,60 @@ watch(() => [props.state.current, props.finished, currentCompleted.value], async
 <template>
   <div class="study-typing" data-testid="article-typing">
     <div v-if="finished" ref="result" class="study-typing-finished" role="status" tabindex="-1">
-      <strong>已完成这篇文章的跟打</strong>
-      <button type="button" class="study-button" @click="emit('restartSentence')">重练所选句</button>
-      <button type="button" class="study-button study-button-primary" @click="emit('restartAll')">重新练习</button>
-      <p class="study-project-support">这次学习对你有帮助？欢迎给 WordTap 点个 Star，支持后续维护。 <ProjectLink /></p>
+      <strong>تمرین تایپ این مقاله تکمیل شد</strong>
+      <button type="button" class="study-button" @click="emit('restartSentence')">تمرین مجدد جملهٔ انتخابی</button>
+      <button type="button" class="study-button study-button-primary" @click="emit('restartAll')">تمرین دوباره</button>
+      <p class="study-project-support">آیا این تمرین برایتان مفید بود؟ با دادن Star به WordTap از نگهداری آینده حمایت کنید. <ProjectLink /></p>
     </div>
 
     <template v-else-if="currentSentence">
       <div class="study-typing-current">
         <div class="study-typing-current-head">
-          <span>第 {{ state.current + 1 }} / {{ sentences.length }} 句</span>
+          <span>جملهٔ {{ state.current + 1 }} از {{ sentences.length }}</span>
           <button type="button" class="study-button" :disabled="speechDisabled"
-            @click="emit('speak', currentSentence.target)">朗读本句</button>
+            @click="emit('speak', currentSentence.target)">خواندن این جمله</button>
         </div>
-        <p class="study-typing-reference" aria-label="跟打原句"><template
+        <p class="study-typing-reference" aria-label="جملهٔ مرجع تایپ"><template
           v-for="part in referenceSegments" :key="part.segment.id"><button
             v-if="part.segment.type === 'word'" type="button" class="study-word study-typing-word"
             :class="[learnedClass(part.segment.text), {
               'study-word-selected': selectedId === part.segment.id,
               'study-typing-word-current': !currentCompleted && !feedback.ready && part.start === currentWord?.start,
-            }]" :aria-label="part.segment.text" title="点击查词"
+            }]" :aria-label="part.segment.text" title="برای جست‌وجوی واژه کلیک کنید"
             @click="emit('word', part.segment, $event, currentSentence.display)"><span
               v-for="char in part.chars" :key="char.index" :class="charClass(char.index)"
             >{{ char.text }}</span></button><template v-else><span
               v-for="char in part.chars" :key="char.index" :class="charClass(char.index)"
             >{{ char.text }}</span></template></template></p>
         <details v-if="currentSentence.display !== currentSentence.target" class="study-typing-context">
-          <summary>查看完整原文</summary>
+          <summary>مشاهدهٔ متن کامل</summary>
           <p>{{ currentSentence.display }}</p>
         </details>
-        <label v-if="!currentCompleted" class="study-typing-label" for="article-typing-input">在这里跟打</label>
+        <label v-if="!currentCompleted" class="study-typing-label" for="article-typing-input">اینجا تایپ کنید</label>
         <textarea v-if="!currentCompleted" id="article-typing-input" ref="input" class="study-typing-input"
           :key="state.current" :value="currentDraft" rows="1" spellcheck="false" lang="en"
-          placeholder="跟着上方原句，开始输入…" enterkeyhint="next"
+          placeholder="با دنبال کردن جملهٔ بالا، شروع به تایپ کنید…" enterkeyhint="next"
           autocomplete="off" autocapitalize="off" autocorrect="off"
           :aria-invalid="!composing && feedback.firstError >= 0" aria-describedby="article-typing-status"
           @input="onInput" @keydown="onKeydown" @beforeinput="onBeforeInput"
           @compositionstart="composing = true" @compositionend="onCompositionEnd" />
         <div v-else class="study-typing-completed">
-          <span>本句已完成。</span>
-          <button type="button" class="study-button" @click="emit('restartSentence')">重练本句</button>
+          <span>این جمله تکمیل شد.</span>
+          <button type="button" class="study-button" @click="emit('restartSentence')">تمرین مجدد این جمله</button>
         </div>
         <div v-if="!currentCompleted" class="study-typing-feedback">
           <p id="article-typing-status" class="study-typing-status" role="status"
             :class="{ 'study-typing-error-message': !composing && feedback.firstError >= 0,
               'study-typing-ready': !composing && feedback.ready }">{{ statusText }}</p>
           <button type="button" class="study-button" :class="{ 'study-button-primary': feedback.ready }"
-            :disabled="composing" @click="submit">{{ lastSentence ? '完成练习' : '下一句' }} <kbd>↵</kbd></button>
+            :disabled="composing" @click="submit">{{ lastSentence ? 'پایان تمرین' : 'جملهٔ بعدی' }} <kbd>↵</kbd></button>
         </div>
       </div>
     </template>
 
     <details class="study-typing-directory">
-      <summary>句子目录 <span>{{ sentences.length }} 句 · 可跳转练习</span></summary>
-      <nav class="study-typing-nav" aria-label="跟打句子导航">
+      <summary>فهرست جمله‌ها <span>{{ sentences.length }} جمله · پرش برای تمرین</span></summary>
+      <nav class="study-typing-nav" aria-label="ناوبری جمله‌های تایپ">
       <button v-for="(sentence, index) in sentences" :key="sentence.id" type="button"
         class="study-typing-nav-item"
         :class="{ 'study-typing-nav-current': index === state.current, 'study-typing-nav-done': state.completed.includes(index) }"

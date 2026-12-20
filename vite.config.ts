@@ -28,14 +28,14 @@ function structuredDataJson(): string {
     url: "https://wordtap.cn/",
     applicationCategory: "EducationalApplication",
     operatingSystem: "Any",
-    inLanguage: ["zh-CN", "en"],
+    inLanguage: ["fa", "en"],
     description: siteCopy.metadata.jsonLdDescription,
     image: siteCopy.metadata.socialImageUrl,
     screenshot: siteCopy.metadata.socialImageUrl,
     offers: {
       "@type": "Offer",
       price: "0",
-      priceCurrency: "CNY",
+      priceCurrency: "USD",
     },
     featureList: siteCopy.metadata.featureList,
   }).replaceAll("<", "\\u003c");
@@ -143,7 +143,7 @@ export default defineConfig({
             }
             res.statusCode = html ? 200 : 404;
             res.setHeader("Content-Type", "text/html; charset=utf-8");
-            res.end(html ?? '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>页面不存在 - WordTap</title><main><h1>页面不存在</h1><a href="' + (base || "") + '/">返回 WordTap</a></main></html>');
+            res.end(html ?? '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>صفحه پیدا نشد - WordTap</title><main><h1>صفحه پیدا نشد</h1><a href="' + (base || "") + '/">بازگشت به WordTap</a></main></html>');
           } catch (error) {
             next(error as Error);
           }

@@ -5,8 +5,8 @@ const props = defineProps<{ segment: Segment; selectedId: string; learnedClass: 
   displayMode?: ReadingDisplayMode; phonetic?: WordPhonetic }>();
 const showPhonetic = computed(() => props.displayMode && props.displayMode !== "original");
 const ready = computed(() => showPhonetic.value && props.phonetic?.status === "ready");
-const note = computed(() => !showPhonetic.value ? undefined : props.phonetic?.status === "missing" ? "暂无音标"
-  : props.phonetic?.status === "error" ? "音标加载失败，请重试" : props.phonetic?.status === "loading" ? "正在加载音标" : undefined);
+const note = computed(() => !showPhonetic.value ? undefined : props.phonetic?.status === "missing" ? "آوانگاری موجود نیست"
+  : props.phonetic?.status === "error" ? "بارگذاری آوانگاری ناموفق بود؛ لطفاً دوباره تلاش کنید" : props.phonetic?.status === "loading" ? "در حال بارگذاری آوانگاری" : undefined);
 defineEmits<{ word: [segment: Extract<Segment, { type: "word" }>, event: MouseEvent] }>();
 </script>
 
@@ -23,7 +23,7 @@ defineEmits<{ word: [segment: Extract<Segment, { type: "word" }>, event: MouseEv
       'study-word-phonetic-missing': showPhonetic && phonetic?.status === 'missing',
       'study-word-phonetic-error': showPhonetic && phonetic?.status === 'error',
     }]"
-    :title="note" :aria-label="showPhonetic ? `${segment.text}${note ? '，' + note : ''}` : undefined"
+    :title="note" :aria-label="showPhonetic ? `${segment.text}${note ? '، ' + note : ''}` : undefined"
     :data-word-index="segment.index"
     @click="$emit('word', segment, $event)"
   ><template v-if="ready"><span v-if="displayMode === 'annotated'" class="study-word-spelling study-source-text">{{ segment.text }}</span><span class="study-word-ipa">{{ phonetic?.text }}</span></template><span v-else class="study-source-text">{{ segment.text }}</span></button><span class="study-source-text">{{ segment.trailingText ?? '' }}</span></span>

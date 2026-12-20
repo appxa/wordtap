@@ -1,7 +1,7 @@
-/* 桌面端专属样式 — 仅在较大屏幕上生效 */
-/* 按 RESPONSIVE_GUIDE.md 断点标准表：768px, 1024px */
+/* استایل اختصاصی دسکتاپ — فقط در صفحه‌های بزرگ فعال می‌شود */
+/* بر اساس جدول نقاط شکست RESPONSIVE_GUIDE.md: 768px, 1024px */
 
-/* 768px: 品牌栏双列 */
+/* 768px: نوار برند دوستونه */
 @media (min-width: 768px) {
   .study-brandbar {
     grid-template-columns: minmax(18rem, 1fr) minmax(21rem, 28rem);
@@ -9,21 +9,21 @@
   }
 }
 
-/* 768px: 头部操作区右对齐 */
+/* 768px: ناحیهٔ عملیات سربرگ راست‌چین */
 @media (min-width: 768px) {
   .study-header-actions {
     justify-items: end;
   }
 }
 
-/* 1024px: 学习区双列布局（侧边栏+主内容） */
+/* 1024px: چیدمان دوستونهٔ ناحیهٔ یادگیری (نوار کناری + محتوای اصلی) */
 @media (min-width: 1024px) {
   .study-desk {
     grid-template-columns: 19rem minmax(0, 1fr);
   }
 }
 
-/* 1024px: 侧边栏 sticky 定位 */
+/* 1024px: موقعیت چسبان نوار کناری */
 @media (min-width: 1024px) {
   .study-word-card {
     top: 1rem;

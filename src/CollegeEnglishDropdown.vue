@@ -64,7 +64,7 @@ async function selectLesson(group: CollegeEnglishGroup, lesson: CollegeEnglishLe
     close();
   } catch (error) {
     console.warn("Unable to load College English article", error);
-    lessonError.value = "教材文章暂时无法加载";
+    lessonError.value = "مقالهٔ کتاب درسی موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -85,7 +85,7 @@ onMounted(() => {
     })
     .catch((error: unknown) => {
       console.warn("Unable to load College English manifest", error);
-      manifestError.value = "教材目录暂时无法加载";
+      manifestError.value = "فهرست کتاب درسی موقتاً قابل بارگذاری نیست";
     });
 });
 
@@ -101,7 +101,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
       :aria-expanded="open"
       @click="toggle"
     >
-      大学英语
+      انگلیسی دانشگاهی
       <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
     </button>
 
@@ -115,7 +115,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
           :class="{ 'nce-book-tab-active': activeGroupId === group.id }"
           @click="setGroup(group.id); lessonError = ''"
         >
-          读写 {{ index + 1 }}
+          خواندن و نوشتن {{ index + 1 }}
           <span class="nce-book-tab-count">{{ group.lessonCount }}</span>
         </button>
       </div>
@@ -124,7 +124,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
         v-model="searchQuery"
         type="search"
         class="nce-search"
-        placeholder="搜索标题、单元或页码..."
+        placeholder="جستجوی عنوان، درس یا شماره صفحه…"
         spellcheck="false"
         @click.stop
         @input="lessonError = ''"
@@ -151,7 +151,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
           </span>
         </button>
         <p v-if="filteredLessons.length === 0" class="nce-empty">
-          {{ groups.length ? "没有匹配的已校对文章" : "正在加载教材目录..." }}
+          {{ groups.length ? "مقالهٔ بازبینی‌شده‌ای یافت نشد" : "در حال بارگذاری فهرست کتاب درسی…" }}
         </p>
       </div>
     </div>

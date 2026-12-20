@@ -63,7 +63,7 @@ export function useReadingPhonetics(options: {
   function phoneticNotice(word: string): string {
     if (readingDisplayMode.value === "original") return "";
     const result = phonetics.value[phoneticWordKey(word)];
-    return result?.status === "missing" ? "暂无音标" : result?.status === "error" ? "音标加载失败，请重试" : "";
+    return result?.status === "missing" ? "فعلاً آوانگاری موجود نیست" : result?.status === "error" ? "بارگذاری آوانگاری ناموفق بود؛ لطفاً دوباره تلاش کنید" : "";
   }
   return { readingDisplayMode, phonetics, phoneticCounts: counts, retryPhonetics: refresh, phoneticNotice };
 }

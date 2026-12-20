@@ -122,7 +122,7 @@ export function useArticleTyping(options: {
       } catch (error) {
         saveFailed = true;
         console.warn("Unable to save article typing progress", error);
-        message.value = "跟打进度暂时无法保存，请检查浏览器存储空间。";
+        message.value = "پیشرفت تمرین تایپ فعلاً ذخیره نمی‌شود؛ لطفاً فضای ذخیره‌سازی مرورگر را بررسی کنید.";
       }
     }
     saving = false;
@@ -145,7 +145,7 @@ export function useArticleTyping(options: {
 
   async function start(startOffset = 0, endOffset = 0): Promise<void> {
     const source = options.sourceText.value;
-    if (!source.trim()) { message.value = "请先载入或粘贴一篇英文文章。"; return; }
+    if (!source.trim()) { message.value = "ابتدا یک مقاله انگلیسی را بارگذاری یا جای‌گذاری کنید."; return; }
     const selected = endOffset > startOffset && Boolean(source.slice(startOffset, endOffset).trim());
     const run = ++generation;
     loading.value = true;
@@ -187,7 +187,7 @@ export function useArticleTyping(options: {
         body = source;
       }
       const nextSentences = buildTypingSentences(body);
-      if (!nextSentences.length) { message.value = "所选内容没有可跟打的英文句子。"; return; }
+      if (!nextSentences.length) { message.value = "در متن انتخاب‌شده جمله انگلیسی برای تمرین تایپ وجود ندارد."; return; }
       const nextKey = `${nextSourceId}:${nextMode}:${from}:${to}`;
       const saved = await getArticleTypingProgress(nextKey);
       if (run !== generation || source !== options.sourceText.value) return;
@@ -206,7 +206,7 @@ export function useArticleTyping(options: {
       playCurrentPrompt();
     } catch (error) {
       console.warn("Unable to start article typing", error);
-      message.value = "跟打暂时无法打开，请重试。";
+      message.value = "تمرین تایپ فعلاً باز نمی‌شود؛ لطفاً دوباره تلاش کنید.";
     } finally {
       if (run === generation) loading.value = false;
     }

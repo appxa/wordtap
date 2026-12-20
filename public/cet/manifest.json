@@ -4,13 +4,13 @@
   "generator": "tools/generate-cet-data.py",
   "generatorVersion": "1.0.0",
   "courseId": "cet",
-  "title": "英语四六级真题",
+  "title": "آزمون‌های CET-4 و CET-6",
   "totalLessons": 97,
   "groups": [
     {
       "id": "cet4",
-      "title": "英语四级",
-      "subtitle": "2018-2025 真题 · 47 份可检索试卷",
+      "title": "CET-4",
+      "subtitle": "سوالات 2018 تا 2025 · 47 آزمون قابل جستجو",
       "lessonCount": 47,
       "lessons": [
         {
@@ -20,7 +20,7 @@
           "year": 2018,
           "month": 6,
           "setNo": 1,
-          "title": "2018年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2018 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20180601.json",
           "pageCount": 10,
           "characterCount": 23586
@@ -32,7 +32,7 @@
           "year": 2018,
           "month": 6,
           "setNo": 2,
-          "title": "2018年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2018 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20180602.json",
           "pageCount": 10,
           "characterCount": 22841
@@ -44,7 +44,7 @@
           "year": 2018,
           "month": 6,
           "setNo": 3,
-          "title": "2018年6月英语四级真题第3套",
+          "title": "آزمون CET-4 ژوئن 2018 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20180603.json",
           "pageCount": 9,
           "characterCount": 18239
@@ -56,7 +56,7 @@
           "year": 2018,
           "month": 12,
           "setNo": 1,
-          "title": "2018年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2018 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20181201.json",
           "pageCount": 8,
           "characterCount": 22545
@@ -68,7 +68,7 @@
           "year": 2018,
           "month": 12,
           "setNo": 2,
-          "title": "2018年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2018 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20181202.json",
           "pageCount": 8,
           "characterCount": 23702
@@ -80,7 +80,7 @@
           "year": 2018,
           "month": 12,
           "setNo": 3,
-          "title": "2018年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2018 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20181203.json",
           "pageCount": 6,
           "characterCount": 17523
@@ -92,7 +92,7 @@
           "year": 2019,
           "month": 6,
           "setNo": 1,
-          "title": "2019年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2019 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20190601.json",
           "pageCount": 10,
           "characterCount": 23364
@@ -104,7 +104,7 @@
           "year": 2019,
           "month": 6,
           "setNo": 2,
-          "title": "2019年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2019 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20190602.json",
           "pageCount": 9,
           "characterCount": 22894
@@ -116,7 +116,7 @@
           "year": 2019,
           "month": 6,
           "setNo": 3,
-          "title": "2019年6月英语四级真题第3套",
+          "title": "آزمون CET-4 ژوئن 2019 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20190603.json",
           "pageCount": 6,
           "characterCount": 17592
@@ -128,7 +128,7 @@
           "year": 2019,
           "month": 12,
           "setNo": 1,
-          "title": "2019年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2019 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20191201.json",
           "pageCount": 8,
           "characterCount": 23275
@@ -140,7 +140,7 @@
           "year": 2019,
           "month": 12,
           "setNo": 2,
-          "title": "2019年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2019 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20191202.json",
           "pageCount": 7,
           "characterCount": 22738
@@ -152,7 +152,7 @@
           "year": 2019,
           "month": 12,
           "setNo": 3,
-          "title": "2019年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2019 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20191203.json",
           "pageCount": 6,
           "characterCount": 17178
@@ -164,7 +164,7 @@
           "year": 2020,
           "month": 7,
           "setNo": 0,
-          "title": "2020年7月英语四级真题全套合卷",
+          "title": "مجموعه کامل آزمون CET-4 ژوئیه 2020",
           "jsonPath": "cet/lessons/cet4/cet4-20200700.json",
           "pageCount": 11,
           "characterCount": 24398
@@ -176,7 +176,7 @@
           "year": 2020,
           "month": 12,
           "setNo": 1,
-          "title": "2020年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2020 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20201201.json",
           "pageCount": 8,
           "characterCount": 23855
@@ -188,7 +188,7 @@
           "year": 2020,
           "month": 12,
           "setNo": 2,
-          "title": "2020年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2020 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20201202.json",
           "pageCount": 8,
           "characterCount": 23531
@@ -200,7 +200,7 @@
           "year": 2020,
           "month": 12,
           "setNo": 3,
-          "title": "2020年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2020 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20201203.json",
           "pageCount": 6,
           "characterCount": 17039
@@ -212,7 +212,7 @@
           "year": 2021,
           "month": 6,
           "setNo": 1,
-          "title": "2021年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2021 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20210601.json",
           "pageCount": 8,
           "characterCount": 24528
@@ -224,7 +224,7 @@
           "year": 2021,
           "month": 6,
           "setNo": 2,
-          "title": "2021年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2021 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20210602.json",
           "pageCount": 8,
           "characterCount": 25336
@@ -236,7 +236,7 @@
           "year": 2021,
           "month": 6,
           "setNo": 3,
-          "title": "2021年6月英语四级真题第3套",
+          "title": "آزمون CET-4 ژوئن 2021 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20210603.json",
           "pageCount": 6,
           "characterCount": 17925
@@ -248,7 +248,7 @@
           "year": 2021,
           "month": 12,
           "setNo": 1,
-          "title": "2021年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2021 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20211201.json",
           "pageCount": 10,
           "characterCount": 24117
@@ -260,7 +260,7 @@
           "year": 2021,
           "month": 12,
           "setNo": 2,
-          "title": "2021年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2021 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20211202.json",
           "pageCount": 10,
           "characterCount": 24078
@@ -272,7 +272,7 @@
           "year": 2021,
           "month": 12,
           "setNo": 3,
-          "title": "2021年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2021 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20211203.json",
           "pageCount": 8,
           "characterCount": 18551
@@ -284,7 +284,7 @@
           "year": 2022,
           "month": 6,
           "setNo": 1,
-          "title": "2022年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2022 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20220601.json",
           "pageCount": 10,
           "characterCount": 24443
@@ -296,7 +296,7 @@
           "year": 2022,
           "month": 6,
           "setNo": 2,
-          "title": "2022年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2022 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20220602.json",
           "pageCount": 12,
           "characterCount": 18150
@@ -308,7 +308,7 @@
           "year": 2022,
           "month": 9,
           "setNo": 0,
-          "title": "2022年9月英语四级真题全套合卷",
+          "title": "مجموعه کامل آزمون CET-4 سپتامبر 2022",
           "jsonPath": "cet/lessons/cet4/cet4-20220900.json",
           "pageCount": 12,
           "characterCount": 26444
@@ -320,7 +320,7 @@
           "year": 2022,
           "month": 12,
           "setNo": 1,
-          "title": "2022年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2022 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20221201.json",
           "pageCount": 8,
           "characterCount": 23846
@@ -332,7 +332,7 @@
           "year": 2022,
           "month": 12,
           "setNo": 2,
-          "title": "2022年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2022 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20221202.json",
           "pageCount": 8,
           "characterCount": 23046
@@ -344,7 +344,7 @@
           "year": 2022,
           "month": 12,
           "setNo": 3,
-          "title": "2022年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2022 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20221203.json",
           "pageCount": 6,
           "characterCount": 18147
@@ -356,7 +356,7 @@
           "year": 2023,
           "month": 3,
           "setNo": 0,
-          "title": "2023年3月英语四级真题全套合卷",
+          "title": "مجموعه کامل آزمون CET-4 مارس 2023",
           "jsonPath": "cet/lessons/cet4/cet4-20230300.json",
           "pageCount": 11,
           "characterCount": 24843
@@ -368,7 +368,7 @@
           "year": 2023,
           "month": 6,
           "setNo": 1,
-          "title": "2023年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2023 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20230601.json",
           "pageCount": 8,
           "characterCount": 23948
@@ -380,7 +380,7 @@
           "year": 2023,
           "month": 6,
           "setNo": 2,
-          "title": "2023年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2023 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20230602.json",
           "pageCount": 8,
           "characterCount": 23662
@@ -392,7 +392,7 @@
           "year": 2023,
           "month": 6,
           "setNo": 3,
-          "title": "2023年6月英语四级真题第3套",
+          "title": "آزمون CET-4 ژوئن 2023 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20230603.json",
           "pageCount": 6,
           "characterCount": 18067
@@ -404,7 +404,7 @@
           "year": 2023,
           "month": 12,
           "setNo": 1,
-          "title": "2023年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2023 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20231201.json",
           "pageCount": 9,
           "characterCount": 25033
@@ -416,7 +416,7 @@
           "year": 2023,
           "month": 12,
           "setNo": 2,
-          "title": "2023年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2023 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20231202.json",
           "pageCount": 9,
           "characterCount": 24131
@@ -428,7 +428,7 @@
           "year": 2023,
           "month": 12,
           "setNo": 3,
-          "title": "2023年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2023 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20231203.json",
           "pageCount": 6,
           "characterCount": 18208
@@ -440,7 +440,7 @@
           "year": 2024,
           "month": 6,
           "setNo": 1,
-          "title": "2024年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2024 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20240601.json",
           "pageCount": 8,
           "characterCount": 24057
@@ -452,7 +452,7 @@
           "year": 2024,
           "month": 6,
           "setNo": 2,
-          "title": "2024年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2024 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20240602.json",
           "pageCount": 8,
           "characterCount": 24003
@@ -464,7 +464,7 @@
           "year": 2024,
           "month": 6,
           "setNo": 3,
-          "title": "2024年6月英语四级真题第3套",
+          "title": "آزمون CET-4 ژوئن 2024 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20240603.json",
           "pageCount": 6,
           "characterCount": 18921
@@ -476,7 +476,7 @@
           "year": 2024,
           "month": 12,
           "setNo": 1,
-          "title": "2024年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2024 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20241201.json",
           "pageCount": 8,
           "characterCount": 24803
@@ -488,7 +488,7 @@
           "year": 2024,
           "month": 12,
           "setNo": 2,
-          "title": "2024年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2024 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20241202.json",
           "pageCount": 8,
           "characterCount": 25123
@@ -500,7 +500,7 @@
           "year": 2024,
           "month": 12,
           "setNo": 3,
-          "title": "2024年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2024 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20241203.json",
           "pageCount": 6,
           "characterCount": 18546
@@ -512,7 +512,7 @@
           "year": 2025,
           "month": 6,
           "setNo": 1,
-          "title": "2025年6月英语四级真题第1套",
+          "title": "آزمون CET-4 ژوئن 2025 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20250601.json",
           "pageCount": 8,
           "characterCount": 24634
@@ -524,7 +524,7 @@
           "year": 2025,
           "month": 6,
           "setNo": 2,
-          "title": "2025年6月英语四级真题第2套",
+          "title": "آزمون CET-4 ژوئن 2025 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20250602.json",
           "pageCount": 8,
           "characterCount": 23954
@@ -536,7 +536,7 @@
           "year": 2025,
           "month": 6,
           "setNo": 3,
-          "title": "2025年6月英语四级真题第3套",
+          "title": "آزمون CET-4 ژوئن 2025 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20250603.json",
           "pageCount": 6,
           "characterCount": 18181
@@ -548,7 +548,7 @@
           "year": 2025,
           "month": 12,
           "setNo": 1,
-          "title": "2025年12月英语四级真题第1套",
+          "title": "آزمون CET-4 دسامبر 2025 – سری 1",
           "jsonPath": "cet/lessons/cet4/cet4-20251201.json",
           "pageCount": 8,
           "characterCount": 24980
@@ -560,7 +560,7 @@
           "year": 2025,
           "month": 12,
           "setNo": 2,
-          "title": "2025年12月英语四级真题第2套",
+          "title": "آزمون CET-4 دسامبر 2025 – سری 2",
           "jsonPath": "cet/lessons/cet4/cet4-20251202.json",
           "pageCount": 8,
           "characterCount": 24694
@@ -572,7 +572,7 @@
           "year": 2025,
           "month": 12,
           "setNo": 3,
-          "title": "2025年12月英语四级真题第3套",
+          "title": "آزمون CET-4 دسامبر 2025 – سری 3",
           "jsonPath": "cet/lessons/cet4/cet4-20251203.json",
           "pageCount": 6,
           "characterCount": 18782
@@ -581,8 +581,8 @@
     },
     {
       "id": "cet6",
-      "title": "英语六级",
-      "subtitle": "2015-2025 真题 · 50 份可检索试卷",
+      "title": "CET-6",
+      "subtitle": "سوالات 2015 تا 2025 · 50 آزمون قابل جستجو",
       "lessonCount": 50,
       "lessons": [
         {
@@ -592,7 +592,7 @@
           "year": 2015,
           "month": 12,
           "setNo": 3,
-          "title": "2015年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2015 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20151203.json",
           "pageCount": 13,
           "characterCount": 30308
@@ -604,7 +604,7 @@
           "year": 2018,
           "month": 6,
           "setNo": 1,
-          "title": "2018年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2018 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20180601.json",
           "pageCount": 7,
           "characterCount": 26433
@@ -616,7 +616,7 @@
           "year": 2018,
           "month": 6,
           "setNo": 2,
-          "title": "2018年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2018 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20180602.json",
           "pageCount": 9,
           "characterCount": 26505
@@ -628,7 +628,7 @@
           "year": 2018,
           "month": 6,
           "setNo": 3,
-          "title": "2018年6月英语六级真题第3套",
+          "title": "آزمون CET-6 ژوئن 2018 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20180603.json",
           "pageCount": 7,
           "characterCount": 21007
@@ -640,7 +640,7 @@
           "year": 2018,
           "month": 12,
           "setNo": 1,
-          "title": "2018年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2018 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20181201.json",
           "pageCount": 8,
           "characterCount": 27140
@@ -652,7 +652,7 @@
           "year": 2018,
           "month": 12,
           "setNo": 2,
-          "title": "2018年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2018 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20181202.json",
           "pageCount": 8,
           "characterCount": 27070
@@ -664,7 +664,7 @@
           "year": 2018,
           "month": 12,
           "setNo": 3,
-          "title": "2018年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2018 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20181203.json",
           "pageCount": 6,
           "characterCount": 21127
@@ -676,7 +676,7 @@
           "year": 2019,
           "month": 6,
           "setNo": 1,
-          "title": "2019年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2019 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20190601.json",
           "pageCount": 10,
           "characterCount": 26246
@@ -688,7 +688,7 @@
           "year": 2019,
           "month": 6,
           "setNo": 2,
-          "title": "2019年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2019 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20190602.json",
           "pageCount": 10,
           "characterCount": 27042
@@ -700,7 +700,7 @@
           "year": 2019,
           "month": 6,
           "setNo": 3,
-          "title": "2019年6月英语六级真题第3套",
+          "title": "آزمون CET-6 ژوئن 2019 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20190603.json",
           "pageCount": 8,
           "characterCount": 21387
@@ -712,7 +712,7 @@
           "year": 2019,
           "month": 12,
           "setNo": 1,
-          "title": "2019年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2019 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20191201.json",
           "pageCount": 9,
           "characterCount": 24089
@@ -724,7 +724,7 @@
           "year": 2019,
           "month": 12,
           "setNo": 2,
-          "title": "2019年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2019 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20191202.json",
           "pageCount": 9,
           "characterCount": 23918
@@ -736,7 +736,7 @@
           "year": 2019,
           "month": 12,
           "setNo": 3,
-          "title": "2019年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2019 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20191203.json",
           "pageCount": 9,
           "characterCount": 24424
@@ -748,7 +748,7 @@
           "year": 2020,
           "month": 7,
           "setNo": 0,
-          "title": "2020年7月英语六级真题全套合卷",
+          "title": "مجموعه کامل آزمون CET-6 ژوئیه 2020",
           "jsonPath": "cet/lessons/cet6/cet6-20200700.json",
           "pageCount": 12,
           "characterCount": 29172
@@ -760,7 +760,7 @@
           "year": 2020,
           "month": 9,
           "setNo": 1,
-          "title": "2020年9月英语六级真题第1套",
+          "title": "آزمون CET-6 سپتامبر 2020 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20200901.json",
           "pageCount": 8,
           "characterCount": 28321
@@ -772,7 +772,7 @@
           "year": 2020,
           "month": 9,
           "setNo": 2,
-          "title": "2020年9月英语六级真题第2套",
+          "title": "آزمون CET-6 سپتامبر 2020 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20200902.json",
           "pageCount": 6,
           "characterCount": 22144
@@ -784,7 +784,7 @@
           "year": 2020,
           "month": 12,
           "setNo": 1,
-          "title": "2020年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2020 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20201201.json",
           "pageCount": 8,
           "characterCount": 27932
@@ -796,7 +796,7 @@
           "year": 2020,
           "month": 12,
           "setNo": 2,
-          "title": "2020年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2020 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20201202.json",
           "pageCount": 8,
           "characterCount": 28359
@@ -808,7 +808,7 @@
           "year": 2020,
           "month": 12,
           "setNo": 3,
-          "title": "2020年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2020 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20201203.json",
           "pageCount": 6,
           "characterCount": 21191
@@ -820,7 +820,7 @@
           "year": 2021,
           "month": 6,
           "setNo": 1,
-          "title": "2021年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2021 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20210601.json",
           "pageCount": 8,
           "characterCount": 27366
@@ -832,7 +832,7 @@
           "year": 2021,
           "month": 6,
           "setNo": 2,
-          "title": "2021年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2021 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20210602.json",
           "pageCount": 8,
           "characterCount": 28058
@@ -844,7 +844,7 @@
           "year": 2021,
           "month": 6,
           "setNo": 3,
-          "title": "2021年6月英语六级真题第3套",
+          "title": "آزمون CET-6 ژوئن 2021 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20210603.json",
           "pageCount": 6,
           "characterCount": 20935
@@ -856,7 +856,7 @@
           "year": 2021,
           "month": 12,
           "setNo": 1,
-          "title": "2021年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2021 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20211201.json",
           "pageCount": 12,
           "characterCount": 26913
@@ -868,7 +868,7 @@
           "year": 2021,
           "month": 12,
           "setNo": 2,
-          "title": "2021年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2021 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20211202.json",
           "pageCount": 12,
           "characterCount": 26705
@@ -880,7 +880,7 @@
           "year": 2021,
           "month": 12,
           "setNo": 3,
-          "title": "2021年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2021 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20211203.json",
           "pageCount": 8,
           "characterCount": 19485
@@ -892,7 +892,7 @@
           "year": 2022,
           "month": 6,
           "setNo": 1,
-          "title": "2022年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2022 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20220601.json",
           "pageCount": 18,
           "characterCount": 27714
@@ -904,7 +904,7 @@
           "year": 2022,
           "month": 6,
           "setNo": 2,
-          "title": "2022年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2022 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20220602.json",
           "pageCount": 14,
           "characterCount": 22319
@@ -916,7 +916,7 @@
           "year": 2022,
           "month": 9,
           "setNo": 0,
-          "title": "2022年9月英语六级真题全套合卷",
+          "title": "مجموعه کامل آزمون CET-6 سپتامبر 2022",
           "jsonPath": "cet/lessons/cet6/cet6-20220900.json",
           "pageCount": 13,
           "characterCount": 30000
@@ -928,7 +928,7 @@
           "year": 2022,
           "month": 12,
           "setNo": 1,
-          "title": "2022年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2022 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20221201.json",
           "pageCount": 8,
           "characterCount": 27431
@@ -940,7 +940,7 @@
           "year": 2022,
           "month": 12,
           "setNo": 2,
-          "title": "2022年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2022 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20221202.json",
           "pageCount": 8,
           "characterCount": 27947
@@ -952,7 +952,7 @@
           "year": 2022,
           "month": 12,
           "setNo": 3,
-          "title": "2022年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2022 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20221203.json",
           "pageCount": 6,
           "characterCount": 21168
@@ -964,7 +964,7 @@
           "year": 2023,
           "month": 3,
           "setNo": 0,
-          "title": "2023年3月英语六级真题全套合卷",
+          "title": "مجموعه کامل آزمون CET-6 مارس 2023",
           "jsonPath": "cet/lessons/cet6/cet6-20230300.json",
           "pageCount": 11,
           "characterCount": 28895
@@ -976,7 +976,7 @@
           "year": 2023,
           "month": 6,
           "setNo": 1,
-          "title": "2023年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2023 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20230601.json",
           "pageCount": 8,
           "characterCount": 28038
@@ -988,7 +988,7 @@
           "year": 2023,
           "month": 6,
           "setNo": 2,
-          "title": "2023年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2023 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20230602.json",
           "pageCount": 8,
           "characterCount": 28028
@@ -1000,7 +1000,7 @@
           "year": 2023,
           "month": 6,
           "setNo": 3,
-          "title": "2023年6月英语六级真题第3套",
+          "title": "آزمون CET-6 ژوئن 2023 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20230603.json",
           "pageCount": 6,
           "characterCount": 21758
@@ -1012,7 +1012,7 @@
           "year": 2023,
           "month": 12,
           "setNo": 1,
-          "title": "2023年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2023 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20231201.json",
           "pageCount": 9,
           "characterCount": 28337
@@ -1024,7 +1024,7 @@
           "year": 2023,
           "month": 12,
           "setNo": 2,
-          "title": "2023年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2023 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20231202.json",
           "pageCount": 9,
           "characterCount": 28815
@@ -1036,7 +1036,7 @@
           "year": 2023,
           "month": 12,
           "setNo": 3,
-          "title": "2023年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2023 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20231203.json",
           "pageCount": 6,
           "characterCount": 22037
@@ -1048,7 +1048,7 @@
           "year": 2024,
           "month": 6,
           "setNo": 1,
-          "title": "2024年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2024 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20240601.json",
           "pageCount": 8,
           "characterCount": 29391
@@ -1060,7 +1060,7 @@
           "year": 2024,
           "month": 6,
           "setNo": 2,
-          "title": "2024年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2024 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20240602.json",
           "pageCount": 8,
           "characterCount": 28384
@@ -1072,7 +1072,7 @@
           "year": 2024,
           "month": 6,
           "setNo": 3,
-          "title": "2024年6月英语六级真题第3套",
+          "title": "آزمون CET-6 ژوئن 2024 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20240603.json",
           "pageCount": 6,
           "characterCount": 20741
@@ -1084,7 +1084,7 @@
           "year": 2024,
           "month": 12,
           "setNo": 1,
-          "title": "2024年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2024 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20241201.json",
           "pageCount": 9,
           "characterCount": 28211
@@ -1096,7 +1096,7 @@
           "year": 2024,
           "month": 12,
           "setNo": 2,
-          "title": "2024年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2024 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20241202.json",
           "pageCount": 8,
           "characterCount": 27403
@@ -1108,7 +1108,7 @@
           "year": 2024,
           "month": 12,
           "setNo": 3,
-          "title": "2024年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2024 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20241203.json",
           "pageCount": 6,
           "characterCount": 21935
@@ -1120,7 +1120,7 @@
           "year": 2025,
           "month": 6,
           "setNo": 1,
-          "title": "2025年6月英语六级真题第1套",
+          "title": "آزمون CET-6 ژوئن 2025 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20250601.json",
           "pageCount": 9,
           "characterCount": 29608
@@ -1132,7 +1132,7 @@
           "year": 2025,
           "month": 6,
           "setNo": 2,
-          "title": "2025年6月英语六级真题第2套",
+          "title": "آزمون CET-6 ژوئن 2025 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20250602.json",
           "pageCount": 9,
           "characterCount": 27819
@@ -1144,7 +1144,7 @@
           "year": 2025,
           "month": 6,
           "setNo": 3,
-          "title": "2025年6月英语六级真题第3套",
+          "title": "آزمون CET-6 ژوئن 2025 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20250603.json",
           "pageCount": 7,
           "characterCount": 22464
@@ -1156,7 +1156,7 @@
           "year": 2025,
           "month": 12,
           "setNo": 1,
-          "title": "2025年12月英语六级真题第1套",
+          "title": "آزمون CET-6 دسامبر 2025 – سری 1",
           "jsonPath": "cet/lessons/cet6/cet6-20251201.json",
           "pageCount": 8,
           "characterCount": 27287
@@ -1168,7 +1168,7 @@
           "year": 2025,
           "month": 12,
           "setNo": 2,
-          "title": "2025年12月英语六级真题第2套",
+          "title": "آزمون CET-6 دسامبر 2025 – سری 2",
           "jsonPath": "cet/lessons/cet6/cet6-20251202.json",
           "pageCount": 8,
           "characterCount": 27768
@@ -1180,7 +1180,7 @@
           "year": 2025,
           "month": 12,
           "setNo": 3,
-          "title": "2025年12月英语六级真题第3套",
+          "title": "آزمون CET-6 دسامبر 2025 – سری 3",
           "jsonPath": "cet/lessons/cet6/cet6-20251203.json",
           "pageCount": 7,
           "characterCount": 21739

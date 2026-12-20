@@ -19,7 +19,7 @@ export function playBrowserSpeech(text: string, options: {
     if (signal.aborted) { reject(new DOMException("Cancelled", "AbortError")); return; }
     text = prepareSpeechText(text);
     if (!text) { reject(new NoSpeechTextError()); return; }
-    if (!browserSpeechAvailable()) { reject(new Error("当前浏览器不能直接朗读。")); return; }
+    if (!browserSpeechAvailable()) { reject(new Error("این مرورگر نمی‌تواند متن را مستقیم بخواند.")); return; }
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = voice?.lang ?? "en-US";
     utterance.rate = options.rate;
@@ -42,7 +42,7 @@ export function playBrowserSpeech(text: string, options: {
     const armWatchdog = () => {
       watchdogStarted = Date.now();
       watchdog = setTimeout(() => {
-        finish(new Error("直接朗读没有响应，请重试。"));
+        finish(new Error("خواندن مستقیم پاسخی دریافت نکرد؛ لطفاً دوباره تلاش کنید."));
         window.speechSynthesis.cancel();
       }, remaining);
     };
@@ -69,7 +69,7 @@ export function playBrowserSpeech(text: string, options: {
       notifyStart();
     };
     utterance.onend = () => finish();
-    utterance.onerror = (event) => finish(new Error(`直接朗读失败：${event.error}`));
+    utterance.onerror = (event) => finish(new Error(`خواندن مستقیم ناموفق بود: ${event.error}`));
     const updatePlayback = () => {
       if (settled) return;
       try {
@@ -89,7 +89,7 @@ export function playBrowserSpeech(text: string, options: {
           }
         }
       } catch (error) {
-        finish(error instanceof Error ? error : new Error("直接朗读失败。"));
+        finish(error instanceof Error ? error : new Error("خواندن مستقیم ناموفق بود."));
       }
     };
     unsubscribe = options.playbackControl?.subscribe(updatePlayback);

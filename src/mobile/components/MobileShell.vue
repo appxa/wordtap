@@ -285,7 +285,7 @@ onUnmounted(() => {
             </button>
           </nav>
           <button type="button" class="study-button study-mobile-quiet-action study-mobile-more" aria-haspopup="dialog"
-            @click="openDialog($event, 'more')">更多</button>
+            @click="openDialog($event, 'more')">بیشتر</button>
         </div>
       </header>
 
@@ -298,22 +298,22 @@ onUnmounted(() => {
           <div class="study-reading-head study-mobile-reading-head">
             <div class="study-mobile-reading-title">
               <h2 id="study-title" ref="readingTitle" tabindex="-1" class="study-panel-title">
-                {{ typingActive ? '文章跟打' : copy.template.readerTitle }}
+                {{ typingActive ? 'تمرین تایپ مقاله' : copy.template.readerTitle }}
               </h2>
               <p v-if="sourceReady && sourceText.trim()" class="study-count"
                 data-testid="word-count" :aria-live="typingActive ? 'polite' : 'off'">
-                <template v-if="typingActive">已完成 {{ typingCompletedCount }} / {{ typingSentences.length }} 句</template>
+                <template v-if="typingActive">تکمیل‌شده {{ typingCompletedCount }} / {{ typingSentences.length }} جمله</template>
                 <template v-else>{{ wordCountLabel }}</template>
               </p>
             </div>
             <button v-if="typingActive" type="button" class="study-button study-mobile-quiet-action study-mobile-end-action"
               @click="exitArticleTyping">
-              退出跟打
+              خروج از تمرین تایپ
             </button>
             <button v-else-if="sourceReady && sourceText.trim()" type="button"
               class="study-button study-mobile-quiet-action study-mobile-end-action"
               aria-haspopup="dialog" @click="openDialog($event, 'courses')">
-              选课程
+              انتخاب درس
             </button>
           </div>
           <ReadingDisplayControls v-if="sourceText.trim() || typingActive" :show-modes="!typingActive" :show-toggle="false"
@@ -327,7 +327,7 @@ onUnmounted(() => {
                   class="study-button study-fulltext-button study-mobile-speech-button"
                   :class="{ 'study-mobile-quiet-action': typingActive }"
                   :disabled="fullTextSpeechDisabled && !isFullTextSpeaking"
-                  :title="fullTextSpeechDisabled && !isFullTextSpeaking ? copy.status.fullTextSpeechUnavailable : fullTextSpeechWaiting ? '点击可暂停准备中的朗读' : undefined"
+                  :title="fullTextSpeechDisabled && !isFullTextSpeaking ? copy.status.fullTextSpeechUnavailable : fullTextSpeechWaiting ? 'برای توقف خوانش در حال آماده‌سازی کلیک کنید' : undefined"
                   @click="readFullText()"
                 >
                   <span class="study-mobile-speech-label">
@@ -345,19 +345,19 @@ onUnmounted(() => {
                 </button>
                 <button type="button" class="study-button study-mobile-quiet-action study-mobile-end-action"
                   aria-haspopup="dialog" @click="openDialog($event, 'article-tools')">
-                  文章工具
+                  ابزارهای مقاله
                 </button>
               </div>
             </template>
           </ReadingDisplayControls>
           <p class="study-mobile-feedback" role="status" data-testid="status-text">
-            {{ sourceReady ? (typingMessage || status) : "正在打开文章…" }}
+            {{ sourceReady ? (typingMessage || status) : "در حال باز کردن مقاله…" }}
           </p>
           <div v-if="sourceReady && !sourceText.trim()" class="study-mobile-empty-actions">
             <button type="button" class="study-button study-button-primary" aria-haspopup="dialog"
-              @click="openDialog($event, 'courses')">选课程</button>
+              @click="openDialog($event, 'courses')">انتخاب درس</button>
             <button type="button" class="study-button study-mobile-quiet-action" aria-haspopup="dialog"
-              @click="openDialog($event, 'editor')">粘贴文章</button>
+              @click="openDialog($event, 'editor')">چسباندن مقاله</button>
           </div>
           <ArticleTypingPanel v-if="typingActive"
             :sentences="typingSentences" :state="typingState"
@@ -712,15 +712,15 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <MobileStudyDialog v-model="articleToolsOpen" title="文章工具" @close="handleArticleToolsClose">
+    <MobileStudyDialog v-model="articleToolsOpen" title="ابزارهای مقاله" @close="handleArticleToolsClose">
       <div class="study-mobile-action-list">
         <button v-if="typingActive" type="button" class="study-button study-mobile-quiet-action study-mobile-action-row"
-          aria-haspopup="dialog" @click="chooseArticleAction('courses')">选课程</button>
+          aria-haspopup="dialog" @click="chooseArticleAction('courses')">انتخاب درس</button>
         <button type="button" class="study-button study-mobile-quiet-action study-mobile-action-row"
-          aria-haspopup="dialog" @click="chooseArticleAction('editor')">编辑文章</button>
+          aria-haspopup="dialog" @click="chooseArticleAction('editor')">ویرایش مقاله</button>
         <button v-if="!typingActive" type="button" class="study-button study-mobile-quiet-action study-mobile-action-row"
           :disabled="typingLoading" @click="chooseArticleAction('typing')">
-          {{ typingLoading ? '正在准备…' : '文章跟打' }}
+          {{ typingLoading ? 'در حال آماده‌سازی…' : 'تمرین تایپ مقاله' }}
         </button>
       </div>
       <ArticleTypingOptions v-if="typingActive" :auto-speak="typingAutoSpeak" :auto-word="typingAutoWord"
@@ -729,11 +729,11 @@ onUnmounted(() => {
       <label v-else class="study-phonetic-toggle study-mobile-tool-setting">
         <input type="checkbox" :checked="readingDisplayMode !== 'original'"
           @change="readingDisplayMode = ($event.target as HTMLInputElement).checked ? 'annotated' : 'original'">
-        显示音标
+        نمایش آوانگاری
       </label>
     </MobileStudyDialog>
 
-    <MobileStudyDialog v-model="coursesOpen" title="选课程" @close="handleCourseDialogClose">
+    <MobileStudyDialog v-model="coursesOpen" title="انتخاب درس" @close="handleCourseDialogClose">
       <template v-if="coursesOpen">
         <div class="study-course-grid" @click="revealCourseMenu">
           <div class="study-course-row">
@@ -756,7 +756,7 @@ onUnmounted(() => {
       </template>
     </MobileStudyDialog>
 
-    <MobileStudyDialog v-model="editorOpen" title="编辑文章" close-label="完成" @close="restoreDialogFocus">
+    <MobileStudyDialog v-model="editorOpen" title="ویرایش مقاله" close-label="پایان" @close="restoreDialogFocus">
       <div class="study-input-wrap">
         <div class="study-input-header">
           <ArticleInputHint @focus="articleSourceInput?.focus()" />
@@ -765,10 +765,10 @@ onUnmounted(() => {
             class="study-input-url-hint"
             :class="{ 'study-input-url-hint-active': activeCourseLesson }"
             :disabled="!activeCourseLesson"
-            :title="activeCourseLesson ? activeCourseLesson.url : '选择课程文章后生成网址'"
+            :title="activeCourseLesson ? activeCourseLesson.url : 'پس از انتخاب درس، پیوند ساخته می‌شود'"
             @click="copyActiveCourseLessonUrl"
           >
-            {{ lessonShareUrlCopied ? "已复制" : "网址" }}
+            {{ lessonShareUrlCopied ? "کپی شد" : "پیوند" }}
           </button>
         </div>
         <textarea
@@ -776,7 +776,7 @@ onUnmounted(() => {
           v-model="sourceText"
           class="study-input w-full resize-y p-4 outline-none"
           :placeholder="copy.template.sourcePlaceholder"
-          aria-label="文章正文"
+          aria-label="متن مقاله"
           :autofocus="!sourceText.trim()"
           spellcheck="false"
         />
@@ -817,11 +817,11 @@ onUnmounted(() => {
       <p v-if="editorOpen" class="study-mobile-feedback" role="status">{{ status }}</p>
     </MobileStudyDialog>
 
-    <MobileStudyDialog v-model="moreOpen" title="更多" focus-title @close="restoreDialogFocus">
+    <MobileStudyDialog v-model="moreOpen" title="بیشتر" focus-title @close="restoreDialogFocus">
       <ThemeSelect class="study-mobile-field" />
       <div class="study-mobile-action-list">
         <button type="button" class="study-button study-mobile-quiet-action study-mobile-action-row"
-          @click="setActiveView('exam'); moreOpen = false">考试学习</button>
+          @click="setActiveView('exam'); moreOpen = false">آموزش آزمون</button>
         <button type="button" class="study-button study-mobile-quiet-action study-mobile-action-row"
           @click="setActiveView('diagnostics'); moreOpen = false">
           {{ copy.template.navDiagnostics }}
@@ -833,7 +833,7 @@ onUnmounted(() => {
         <ProjectLink />
       </div>
       <details class="study-mobile-settings">
-        <summary>查词与朗读设置</summary>
+        <summary>تنظیمات جست‌وجوی واژه و خوانش</summary>
         <label class="study-control study-mobile-field">
           <span>{{ copy.template.translateModeLabel }}</span>
           <select
@@ -972,30 +972,30 @@ onUnmounted(() => {
       </div>
       <div class="study-icp">
         <template v-if="collegeEnglishAvailable">
-          <a class="study-link" :href="collegeEnglishUrl">大学英语</a>
+          <a class="study-link" :href="collegeEnglishUrl">انگلیسی دانشگاهی</a>
           <span class="study-icp-sep">·</span>
         </template>
-        <a class="study-link" :href="pepEnglishUrl">人教英语</a>
+        <a class="study-link" :href="pepEnglishUrl">انگلیسی پپ</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="postgraduateUrl">研究生英语</a>
+        <a class="study-link" :href="postgraduateUrl">انگلیسی تحصیلات تکمیلی</a>
         <span>·</span>
-        <a class="study-link" :href="vocabularyUrl">英语词汇</a>
+        <a class="study-link" :href="vocabularyUrl">واژگان انگلیسی</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="cetUrl">英语四六级</a>
+        <a class="study-link" :href="cetUrl">چهار و شش (CET)</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="kaoyanEnglishUrl">考研英语</a>
-        <a class="study-link" :href="examUrl">考试学习</a>
+        <a class="study-link" :href="kaoyanEnglishUrl">انگلیسی کنکور ارشد</a>
+        <a class="study-link" :href="examUrl">آموزش آزمون</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="nceUrl">新概念英语</a>
+        <a class="study-link" :href="nceUrl">انگلیسی نیو کانسپت</a>
         <span class="study-icp-sep">·</span>
-        <a class="study-link" :href="shuimuUrl">水木英语</a>
+        <a class="study-link" :href="shuimuUrl">انگلیسی شویمو</a>
         <span class="study-icp-sep">·</span>
         <a
           class="study-link"
           href="https://omniscient-house-4e0.notion.site/385148a126c1807bb8dcc63bab2ea096"
           target="_blank"
           rel="noopener noreferrer"
-        >高级软件工程</a>
+        >مهندسی نرم‌افزار پیشرفته</a>
         <span class="study-icp-sep">·</span>
         <button
           type="button"

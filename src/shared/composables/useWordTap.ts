@@ -141,7 +141,7 @@ const sentences = ref<ReadingSentence[]>([]);
 const readingSnapshot = ref("");
 const activeSentenceId = ref("");
 const playingSentenceId = ref("");
-const fullTextSpeechSubject = ref("全文朗读");
+const fullTextSpeechSubject = ref("خواندن کل متن");
 const sentenceSpeechState = ref<"idle" | "preparing" | "playing">("idle");
 let sentenceSpeechSession: SentenceSpeechSession | null = null;
 let wordBrowserAbort: AbortController | null = null;
@@ -170,10 +170,10 @@ let fullTextBuffering = false;
 let fullTextBufferingTimer: number | undefined;
 const fullTextBufferingNotice = ref(false);
 const fullTextSpeechWaiting = computed(() => isFullTextSpeaking.value && isFullTextPreparing.value && !isFullTextPaused.value);
-const fullTextSpeechLabel = computed(() => !isFullTextSpeaking.value ? copy.template.readFullText : isFullTextPaused.value ? "继续" : isFullTextPreparing.value ? "准备中…" : "暂停");
+const fullTextSpeechLabel = computed(() => !isFullTextSpeaking.value ? copy.template.readFullText : isFullTextPaused.value ? "ادامه" : isFullTextPreparing.value ? "در حال آماده‌سازی…" : "توقف موقت");
 const fullTextSpeechNotice = computed(() => !isFullTextSpeaking.value ? "" : isFullTextPaused.value
-  ? "朗读已暂停，点击“继续”可接着读。"
-  : fullTextSpeechWaiting.value ? "正在准备朗读音频，请稍候。首次播放或文章较长时，可能需要更多时间；准备好后会自动播放，无需重复点击。" : "");
+  ? "خواندن متوقف شده است؛ برای ادامه، روی «ادامه» بزنید."
+  : fullTextSpeechWaiting.value ? "در حال آماده‌سازی صدای خواندن هستیم؛ لطفاً کمی صبر کنید. در نخستین پخش یا برای متن‌های طولانی، ممکن است زمان بیشتری لازم باشد؛ پس از آماده شدن، پخش به‌صورت خودکار آغاز می‌شود و نیازی به کلیک دوباره نیست." : "");
 const browserSpeechSupported = ref(true);
 const isGatewayRunning = ref(false);
 const installedGatewayVersion = ref<string | null>(null);
@@ -660,7 +660,7 @@ async function openExamPaper(paper: ExamPaper | ExamProgressRecord): Promise<voi
   await loadExamCatalog();
   const catalogPaper = "path" in paper ? paper : examPaperFor(paper.course, paper.lessonId);
   if (!catalogPaper) {
-    status.value = "找不到这套试卷，请从考试目录重新选择。";
+    status.value = "این آزمون پیدا نشد؛ لطفاً دوباره از فهرست آزمون‌ها انتخاب کنید.";
     return;
   }
   const selection = await loadCourseLessonFromPath({
@@ -725,7 +725,7 @@ async function exportCompleteLearningData(waitForDraftSave: () => Promise<boolea
   examDataFeedback.value = "";
   try {
     if (!await waitForDraftSave()) {
-      examDataFeedback.value = "跟打草稿保存失败，请回到跟打页面重试后再导出。";
+      examDataFeedback.value = "ذخیره پیش‌نویس تمرین تایپ ناموفق بود؛ لطفاً به صفحه تمرین تایپ برگردید، دوباره تلاش کنید و سپس صادر کنید.";
       status.value = examDataFeedback.value;
       return;
     }
@@ -733,7 +733,7 @@ async function exportCompleteLearningData(waitForDraftSave: () => Promise<boolea
     if (sourceTextTouched && currentText && currentText !== lastAutoSavedText) {
       clearScheduledTextHistorySave();
       if (!await saveCurrentTextHistory({ announce: false })) {
-        examDataFeedback.value = "当前文章保存失败，学习备份未导出。请保存文章后重试。";
+        examDataFeedback.value = "ذخیره مقاله فعلی ناموفق بود و نسخه پشتیبان یادگیری صادر نشد. لطفاً مقاله را ذخیره کنید و دوباره تلاش کنید.";
         status.value = examDataFeedback.value;
         return;
       }
@@ -751,12 +751,12 @@ async function exportCompleteLearningData(waitForDraftSave: () => Promise<boolea
       link.remove();
       URL.revokeObjectURL(objectUrl);
     }, 0);
-    examDataFeedback.value = "学习数据已导出。";
-    status.value = "已导出完整学习数据。";
+    examDataFeedback.value = "داده‌های یادگیری صادر شد.";
+    status.value = "داده‌های کامل یادگیری صادر شد.";
   } catch (error) {
     console.warn("Unable to export learning data", error);
-    examDataFeedback.value = "学习数据导出失败，请稍后重试。";
-    status.value = "学习数据导出失败，请稍后重试。";
+    examDataFeedback.value = "صدور داده‌های یادگیری ناموفق بود؛ لطفاً کمی بعد دوباره تلاش کنید.";
+    status.value = "صدور داده‌های یادگیری ناموفق بود؛ لطفاً کمی بعد دوباره تلاش کنید.";
   }
 }
 
@@ -770,12 +770,12 @@ async function importCompleteLearningData(event: Event): Promise<void> {
   try {
     const result = await importCompleteLearningDataJson(await file.text());
     await Promise.all([reloadHistory(), reloadTextHistory(), reloadExamData()]);
-    examDataFeedback.value = `已导入 ${result.words} 个单词、${result.texts} 篇文章、${result.examProgress} 条考试进度、${result.examWords} 条考试生词和 ${result.articleTyping} 条跟打进度。`;
+    examDataFeedback.value = `وارد شد: ${result.words} واژه، ${result.texts} مقاله، ${result.examProgress} مورد پیشرفت آزمون، ${result.examWords} واژه جدید آزمون و ${result.articleTyping} مورد پیشرفت تمرین تایپ.`;
     status.value = examDataFeedback.value;
   } catch (error) {
     console.warn("Unable to import learning data", error);
-    examDataFeedback.value = error instanceof Error ? error.message : "学习数据导入失败。";
-    status.value = error instanceof Error ? error.message : "学习数据导入失败。";
+    examDataFeedback.value = error instanceof Error ? error.message : "وارد کردن داده‌های یادگیری ناموفق بود.";
+    status.value = error instanceof Error ? error.message : "وارد کردن داده‌های یادگیری ناموفق بود.";
   } finally {
     examDataImporting.value = false;
   }
@@ -1056,7 +1056,7 @@ async function copyActiveCourseLessonUrl(): Promise<void> {
   }
 
   lessonShareUrlCopied.value = true;
-  status.value = "已复制当前文章链接。";
+  status.value = "پیوند مقاله فعلی کپی شد.";
   if (lessonShareCopiedTimer !== null) {
     window.clearTimeout(lessonShareCopiedTimer);
   }
@@ -1079,7 +1079,7 @@ async function lessonSelectionFromShortUrl(
     for (const group of manifest.groups) {
       const lesson = group.lessons.find(item => item.id === resolved?.id);
       if (lesson) return { course: "english-vocabulary", id: lesson.id, path: lesson.jsonPath,
-        title: `${group.title} · 第 ${lesson.unitNo} 单元 · ${lesson.title}` };
+        title: `${group.title} · واحد ${lesson.unitNo} · ${lesson.title}` };
     }
     return null;
   }
@@ -1108,7 +1108,7 @@ async function lessonSelectionFromShortUrl(
           course: "shuimu",
           id: lesson.id,
           path: lesson.jsonPath,
-          title: `${level.title} 第 ${lesson.unitNo} 单元 ${lesson.title}`,
+          title: `${level.title} · واحد ${lesson.unitNo} · ${lesson.title}`,
         };
       }
     }
@@ -1124,7 +1124,7 @@ async function lessonSelectionFromShortUrl(
           course: "postgraduate",
           id: lesson.id,
           path: lesson.jsonPath,
-          title: `${volume.title} 第 ${lesson.unitNo} 单元 ${lesson.title}`,
+          title: `${volume.title} · واحد ${lesson.unitNo} · ${lesson.title}`,
         };
       }
     }
@@ -1233,7 +1233,7 @@ function applyCourseLessonSelection(selection: CourseLessonSelection, options: {
   sourceTextTouched = false;
   selectedTextHistoryId.value = "";
   lastAutoSavedText = selection.text.trim();
-  status.value = `已载入：${selection.title}`;
+  status.value = `بارگذاری شد: ${selection.title}`;
   splitWords({ recordTextHistory: false });
   if (options.updateUrl ?? true) {
     replaceBrowserLessonUrl(selection.course, selection.id);
@@ -1259,11 +1259,11 @@ async function initializeCourseLessonFromUrl(): Promise<boolean> {
       applyCourseLessonSelection(selection, { updateUrl: false });
       return true;
     }
-    status.value = "课程链接无法识别，请从课程目录重新选择。";
+    status.value = "پیوند درس قابل شناسایی نیست؛ لطفاً دوباره از فهرست درس‌ها انتخاب کنید.";
     return true;
   } catch (error) {
     console.warn("Unable to load lesson from short URL", error);
-    status.value = "课程链接暂时无法打开，请从课程目录重新选择。";
+    status.value = "فعلاً نمی‌توان پیوند درس را باز کرد؛ لطفاً دوباره از فهرست درس‌ها انتخاب کنید.";
     return true;
   }
 }
@@ -2311,7 +2311,7 @@ function waitForFullTextAudio(): void {
     fullTextBufferingTimer = undefined;
     if (!isFullTextSpeaking.value || isFullTextPaused.value || !fullTextBuffering) return;
     fullTextBufferingNotice.value = true;
-    status.value = "正在等待后续朗读音频，可暂停或停止。";
+    status.value = "در حال انتظار برای ادامه صدای خواندن هستیم؛ می‌توانید توقف موقت یا توقف کامل کنید.";
   }, 600);
 }
 
@@ -2503,7 +2503,7 @@ function speakWithYoudaoOnce(text: string, runId: number): Promise<void> {
     wordAudioCancel = () => finish();
     audio.onended = () => finish();
     audio.onerror = () => {
-      const reason = audio.error?.message ? `：${audio.error.message}` : "";
+      const reason = audio.error?.message ? `: ${audio.error.message}` : "";
       finish(new Error(copy.speechErrors.fallbackSpeechFailed(reason)));
     };
     audio.onabort = () => finish(new Error(copy.speechErrors.fallbackSpeechCanceled));
@@ -2898,9 +2898,9 @@ function splitWords(options: { announce?: boolean; recordTextHistory?: boolean }
     return;
   }
 
-  const vocabulary = activeCourseLesson.value?.course === "english-vocabulary" || text.startsWith("英语词汇 · ");
+  const vocabulary = activeCourseLesson.value?.course === "english-vocabulary" || text.startsWith("واژگان انگلیسی · ");
   const readingLineBreaks = text === activeCourseLessonTextSnapshot ? activeCourseLesson.value?.readingLineBreaks : undefined;
-  const matches = Array.from(text.matchAll(vocabulary ? /^音标：[^\r\n]+|[A-Za-z]+(?:['‘’-][A-Za-z]+)*/gm : readingWordPattern));
+  const matches = Array.from(text.matchAll(vocabulary ? /^آوانگاری:[^\r\n]+|[A-Za-z]+(?:['‘’-][A-Za-z]+)*/gm : readingWordPattern));
   const nextSegments: Segment[] = [];
   let lastPosition = 0;
   const appendTextSegments = (text: string, id: string, sourceOffset: number): void => {
@@ -2958,7 +2958,7 @@ function splitWords(options: { announce?: boolean; recordTextHistory?: boolean }
     if (start > lastPosition) {
       appendTextGap(text.slice(lastPosition, start), `text-${index}`);
     }
-    if (vocabulary && word.startsWith("音标：")) {
+    if (vocabulary && word.startsWith("آوانگاری:")) {
       nextSegments.push({ type: "text", text: word, id: `ipa-${index}`, phonetic: true });
     } else {
       nextSegments.push({ type: "word", text: word, id: `word-${index}`, index });
@@ -3116,7 +3116,7 @@ async function speakSentenceText(text: string, sentenceId: string): Promise<void
   sentenceSpeechSession = session;
   activeSentenceId.value = sentenceId;
   sentenceSpeechState.value = "preparing";
-  status.value = "正在准备本句朗读，请稍候，准备好后会自动播放；点击句末按钮可停止。";
+  status.value = "در حال آماده‌سازی خواندن این جمله هستیم؛ لطفاً کمی صبر کنید، پس از آماده شدن به‌صورت خودکار پخش می‌شود؛ با کلیک روی دکمه انتهای جمله می‌توانید متوقف شوید.";
   const isCurrent = () => sentenceSpeechSession === session;
   try {
     await session.speak(text, {
@@ -3129,18 +3129,18 @@ async function speakSentenceText(text: string, sentenceId: string): Promise<void
         if (!isCurrent()) return;
         sentenceSpeechState.value = "playing";
         playingSentenceId.value = sentenceId;
-        status.value = "正在朗读本句，点击句末按钮可停止。";
+        status.value = "در حال خواندن این جمله هستیم؛ با کلیک روی دکمه انتهای جمله می‌توانید متوقف شوید.";
       },
       onFallback: () => {
         if (!isCurrent()) return;
         sentenceSpeechState.value = "preparing";
         playingSentenceId.value = "";
-        status.value = "本地语音暂不可用，正在使用浏览器朗读本句。";
+        status.value = "صدای محلی فعلاً در دسترس نیست؛ این جمله با استفاده از مرورگر خوانده می‌شود.";
       },
     });
-    if (isCurrent()) status.value = "本句朗读完成，可再次点击重读。";
+    if (isCurrent()) status.value = "خواندن این جمله تمام شد؛ می‌توانید برای شنیدن دوباره، دوباره کلیک کنید.";
   } catch (error) {
-    if (isCurrent()) status.value = error instanceof NoSpeechTextError ? error.message : `本句朗读失败：${formatSpeechError(error)}；可再次点击重试。`;
+    if (isCurrent()) status.value = error instanceof NoSpeechTextError ? error.message : `خواندن این جمله ناموفق بود: ${formatSpeechError(error)}؛ می‌توانید دوباره کلیک و تلاش کنید.`;
   } finally {
     if (isCurrent()) cancelSentenceSpeech();
   }
@@ -3165,10 +3165,10 @@ function readParagraph(id: string): void {
   cancelLookup();
   hideWordPopover();
   selectedSegmentId.value = "";
-  const label = "段落朗读";
+  const label = "خواندن پاراگراف";
   currentWord.value = label;
-  meaning.value = "按原文顺序朗读本段（一遍）。";
-  status.value = `正在准备${label}，准备好后会自动播放。`;
+  meaning.value = "این پاراگراف به ترتیب متن اصلی (یک بار) خوانده می‌شود.";
+  status.value = `در حال آماده‌سازی ${label} هستیم؛ پس از آماده شدن به‌صورت خودکار پخش می‌شود.`;
   const playbackControl = new SpeechPlaybackControl();
   paragraphPlayback = { id, control: playbackControl };
   if (isGatewayRunning.value) speakFullTextWithGateway(text, label, playbackControl, queue, 1);
@@ -3183,7 +3183,7 @@ async function readFullText(): Promise<void> {
     currentPlayback.setPaused(paused);
     if (paused) clearFullTextBufferingTimer();
     else if (fullTextBuffering) waitForFullTextAudio();
-    status.value = paused ? `${fullTextSpeechSubject.value}已暂停，点击继续可接着读。` : isFullTextPreparing.value ? "正在准备朗读音频，请稍候，准备好后会自动播放。" : `正在继续${fullTextSpeechSubject.value}。`;
+    status.value = paused ? `${fullTextSpeechSubject.value} متوقف شد؛ برای ادامه کلیک کنید.` : isFullTextPreparing.value ? "در حال آماده‌سازی صدای خواندن هستیم؛ لطفاً کمی صبر کنید، پس از آماده شدن به‌صورت خودکار پخش می‌شود." : `در حال ادامه ${fullTextSpeechSubject.value}.`;
     return;
   }
   const text = sourceText.value.trim();
@@ -3216,7 +3216,7 @@ async function readFullText(): Promise<void> {
   selectedSegmentId.value = "";
   currentWord.value = copy.template.readFullText;
   meaning.value = copy.status.preparingFullTextSpeech(copy.template.readFullText);
-  status.value = "正在准备朗读音频，请稍候，准备好后会自动播放。";
+  status.value = "در حال آماده‌سازی صدای خواندن هستیم؛ لطفاً کمی صبر کنید، پس از آماده شدن به‌صورت خودکار پخش می‌شود.";
   await saveCurrentTextHistory({ announce: false });
   if (intent !== speechIntent) return;
 

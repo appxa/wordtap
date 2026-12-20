@@ -62,7 +62,7 @@ const paragraphRuns = computed(() => {
       if (!group || group.paragraph?.id !== paragraph?.id) {
         group = {
           key: paragraph?.id ?? `gap-${offset}`,
-          paragraph: paragraph && { id: paragraph.id, text: `第 ${paragraphIndex + 1} 段` },
+          paragraph: paragraph && { id: paragraph.id, text: `بند ${paragraphIndex + 1}` },
           runs: [],
         };
         groups.push(group);
@@ -84,7 +84,7 @@ const paragraphRuns = computed(() => {
   <div ref="reader" class="study-reader overflow-auto whitespace-pre-wrap text-2xl leading-[2.4rem]" :class="{ 'study-reader-phonetics': displayMode && displayMode !== 'original' }" lang="en" data-testid="study-text"
     @pointerdown="rememberMouseDown" @click.capture="ignoreSelectionClick">
     <span v-for="{ key, paragraph, runs } in paragraphRuns" :key="key" :class="{ 'study-paragraph': paragraph }"><span v-for="(run, runIndex) in runs" :key="run.id" :class="{ 'study-sentence': run.sentence, 'study-sentence-playing': run.sentence?.id === playingSentenceId }" :data-sentence-id="run.sentence?.id"><template v-for="(segment, segmentIndex) in run.segments" :key="segment.id"><SentenceReadButton
-        v-if="paragraph && runIndex === 0 && segmentIndex === 0" paragraph lang="zh-CN"
+        v-if="paragraph && runIndex === 0 && segmentIndex === 0" paragraph lang="fa"
         :state="paragraph.id === activeParagraphId ? paragraphState : 'idle'"
         :disabled="disabled && paragraph.id !== activeParagraphId" :text="paragraph.text"
         @play="$emit('paragraph', paragraph.id)"

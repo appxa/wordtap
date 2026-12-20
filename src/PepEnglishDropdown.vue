@@ -14,7 +14,7 @@ type PepEnglishStage = "junior" | "senior";
 const props = defineProps<{ stage: PepEnglishStage }>();
 const emit = defineEmits<{ select: [selection: CourseLessonSelection] }>();
 
-const stageLabel = computed(() => (props.stage === "junior" ? "初中英语" : "高中英语"));
+const stageLabel = computed(() => (props.stage === "junior" ? "انگلیسی متوسطه اول" : "انگلیسی متوسطه دوم"));
 const open = ref(false);
 const searchQuery = ref("");
 const { activeGroupId, selectedLessonId, listElement, rememberScroll, setGroup, syncGroups, rememberLesson } = useCourseMenuProgress(`pep-english-${props.stage}`, open, searchQuery);
@@ -67,7 +67,7 @@ async function selectLesson(group: PepEnglishGroup, lesson: PepEnglishLessonSumm
     close();
   } catch (error) {
     console.warn("Unable to load PEP English lesson", error);
-    lessonError.value = "课文暂时无法加载";
+    lessonError.value = "متن درس موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -88,7 +88,7 @@ onMounted(() => {
     })
     .catch((error: unknown) => {
       console.warn("Unable to load PEP English manifest", error);
-      manifestError.value = "人教英语目录暂时无法加载";
+      manifestError.value = "فهرست انگلیسی پپ موقتاً قابل بارگذاری نیست";
     });
 });
 
@@ -116,11 +116,11 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
         v-if="stageGroups.length"
         :value="activeGroupId"
         class="nce-search"
-        aria-label="选择教材册"
+        aria-label="انتخاب جلد کتاب درسی"
         @change="setGroup(($event.target as HTMLSelectElement).value); lessonError = ''"
       >
         <option v-for="group in stageGroups" :key="group.id" :value="group.id">
-          {{ group.title }} · {{ group.lessonCount }} 篇
+          {{ group.title }} · {{ group.lessonCount }} متن
         </option>
       </select>
 
@@ -128,7 +128,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
         v-model="searchQuery"
         type="search"
         class="nce-search"
-        :placeholder="`搜索${stageLabel}课文...`"
+        :placeholder="`جستجوی درس‌های ${stageLabel}…`"
         spellcheck="false"
         @click.stop
         @input="lessonError = ''"
@@ -154,7 +154,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
           </span>
         </button>
         <p v-if="filteredLessons.length === 0" class="nce-empty">
-          {{ groups.length ? "没有匹配的课文" : "正在加载课文..." }}
+          {{ groups.length ? "متن درسی یافت نشد" : "در حال بارگذاری متن درس…" }}
         </p>
       </div>
     </div>

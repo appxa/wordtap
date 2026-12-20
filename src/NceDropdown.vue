@@ -49,7 +49,7 @@ async function selectLesson(book: NceBook, lesson: NceLessonSummary): Promise<vo
     close();
   } catch (error) {
     console.warn("Unable to load NCE lesson", error);
-    lessonError.value = "课文暂时无法加载";
+    lessonError.value = "متن درس موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -89,7 +89,7 @@ async function loadManifest(): Promise<void> {
     manifestError.value = "";
   } catch (error) {
     console.warn("Unable to load NCE manifest", error);
-    manifestError.value = "课文目录暂时无法加载";
+    manifestError.value = "فهرست متن درس‌ها موقتاً قابل بارگذاری نیست";
   }
 }
 
@@ -111,7 +111,7 @@ onBeforeUnmount(() => {
       :class="{ 'nce-button-active': open }"
       @click="toggle"
     >
-      新概念英语
+      انگلیسی نیو کانسپت
       <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
     </button>
 
@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
           :class="{ 'nce-book-tab-active': activeGroupId === book.id }"
           @click="setGroup(book.id); lessonError = ''"
         >
-          {{ book.title.replace("新概念英语 ", "") }}
+          {{ book.title.replace("انگلیسی New Concept — ", "") }}
           <span class="nce-book-tab-count">{{ book.lessonCount || book.lessons.length }}</span>
         </button>
       </div>
@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
         v-model="searchQuery"
         type="text"
         class="nce-search"
-        placeholder="搜索课文..."
+        placeholder="جستجوی متن درس…"
         spellcheck="false"
         @click.stop
         @input="lessonError = ''"
@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
           <span class="nce-title">{{ lesson.titleZh }} {{ lesson.title }}</span>
         </button>
         <p v-if="filteredLessons.length === 0" class="nce-empty">
-          {{ loadedBooks ? "没有匹配的课文" : "正在加载课文..." }}
+          {{ loadedBooks ? "متن درسی یافت نشد" : "در حال بارگذاری متن درس…" }}
         </p>
       </div>
     </div>

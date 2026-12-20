@@ -36,7 +36,7 @@ body { background: var(--wt-background); color: var(--wt-text); }
 .brand-tap { position: relative; color: var(--wt-primary); }
 .brand-tap::after { content: ""; position: absolute; left: .08em; right: .01em; bottom: -.035em; height: .065em; border-radius: 60% 35% 55% 40%; background: currentColor; transform: rotate(-3deg); opacity: .55; }
 .brand-identity .brand-domain { margin-left: .12em; color: var(--wt-secondary); font-size: .5em; letter-spacing: -.02em; }
-.brand-identity .brand-tagline { margin: 8px 0 0 2px; color: color-mix(in srgb, var(--wt-primary) 18%, var(--wt-secondary)); font-family: "KaiTi", "STKaiti", "Kaiti SC", serif; font-size: 15px; font-weight: 400; letter-spacing: .12em; line-height: 1.6; }
+.brand-identity .brand-tagline { margin: 8px 0 0 2px; color: color-mix(in srgb, var(--wt-primary) 18%, var(--wt-secondary)); font-family: "Vazirmatn", "Segoe UI", sans-serif; font-size: 15px; font-weight: 400; letter-spacing: .02em; line-height: 1.6; }
 .brand-home-link .brand-tap { transition: color 150ms ease; }
 .brand-home-link:hover .brand-tap { color: var(--wt-primary-hover); }
 .brand-home-link:active .brand-tap { color: var(--wt-primary); }

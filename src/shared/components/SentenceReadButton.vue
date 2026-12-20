@@ -6,14 +6,14 @@ const props = defineProps<{ state: ReadingSpeechState; disabled: boolean; text: 
 const active = computed(() => props.state !== "idle");
 const sandClipId = useId();
 const label = computed(() => {
-  const unit = props.paragraph ? "本段" : "本句";
-  if (props.disabled) return `当前设备暂时无法朗读${unit}`;
+  const unit = props.paragraph ? "این بند" : "این جمله";
+  if (props.disabled) return `این دستگاه فعلاً نمی‌تواند ${unit} را بخواند`;
   switch (props.state) {
-    case "idle": return `朗读${unit}`;
-    case "preparing": return `正在准备朗读${unit}，点击停止`;
-    case "playing": return `正在朗读${unit}，点击停止`;
-    case "paused": return `${unit}朗读已暂停，点击停止`;
-    case "buffering": return `正在等待${unit}后续音频，点击停止`;
+    case "idle": return `خواندن ${unit}`;
+    case "preparing": return `در حال آماده‌سازی خواندن ${unit}؛ برای توقف کلیک کنید`;
+    case "playing": return `در حال خواندن ${unit}؛ برای توقف کلیک کنید`;
+    case "paused": return `خواندن ${unit} متوقف شد؛ برای توقف کلیک کنید`;
+    case "buffering": return `در انتظار ادامهٔ صدای ${unit}؛ برای توقف کلیک کنید`;
   }
 });
 defineEmits<{ play: [] }>();
@@ -25,8 +25,8 @@ defineEmits<{ play: [] }>();
     class="study-sentence-button"
     :class="{ 'study-paragraph-button': paragraph, 'study-sentence-button-active': active }"
     :disabled="disabled"
-    :aria-label="`${label}：${text}`"
-    :title="disabled || active ? label : `${label}（一次）`"
+    :aria-label="`${label}: ${text}`"
+    :title="disabled || active ? label : `${label} (یک بار)`"
     :aria-pressed="active"
     @click.stop="$emit('play')"
   >

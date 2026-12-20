@@ -42,14 +42,14 @@ async function selectLesson(volume: PostgraduateVolume, lesson: PostgraduateLess
       course: "postgraduate",
       id: lesson.id,
       path: lesson.jsonPath,
-      title: `${volume.title} 第 ${lesson.unitNo} 单元 ${lesson.title}`,
+      title: `${volume.title} درس ${lesson.unitNo} ${lesson.title}`,
     });
     rememberLesson(volume.id, lesson.id);
     emit("select", selection);
     close();
   } catch (error) {
     console.warn("Unable to load postgraduate English lesson", error);
-    lessonError.value = "课文暂时无法加载";
+    lessonError.value = "متن درس موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -85,7 +85,7 @@ onMounted(() => {
     })
     .catch((error: unknown) => {
       console.warn("Unable to load postgraduate English manifest", error);
-      manifestError.value = "课文目录暂时无法加载";
+      manifestError.value = "فهرست درس‌ها موقتاً قابل بارگذاری نیست";
     });
 });
 
@@ -100,7 +100,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
       :class="{ 'nce-button-active': open }"
       @click="toggle"
     >
-      研究生英语
+      انگلیسی تحصیلات تکمیلی
       <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
     </button>
 
@@ -125,7 +125,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
         v-model="searchQuery"
         type="text"
         class="nce-search"
-        placeholder="搜索研究生英语课文..."
+        placeholder="جستجوی درس‌های انگلیسی تحصیلات تکمیلی…"
         spellcheck="false"
         @click.stop
         @input="lessonError = ''"
@@ -152,7 +152,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
           </span>
         </button>
         <p v-if="filteredLessons.length === 0" class="nce-empty">
-          {{ volumes.length ? "没有匹配的课文" : "正在加载课文..." }}
+          {{ volumes.length ? "متن درسی یافت نشد" : "در حال بارگذاری متن درس…" }}
         </p>
       </div>
     </div>

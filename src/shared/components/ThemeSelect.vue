@@ -6,11 +6,11 @@ const { preference, available } = useTheme();
 
 <template>
   <label v-if="available" class="wt-theme-control">
-    <span>主题</span>
+    <span>پوسته</span>
     <select :value="preference" data-wt-theme>
-      <option value="system">跟随系统</option>
-      <option value="light">浅色</option>
-      <option value="dark">深色</option>
+      <option value="system">همگام با سیستم</option>
+      <option value="light">روشن</option>
+      <option value="dark">تیره</option>
     </select>
   </label>
 </template>

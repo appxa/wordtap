@@ -44,7 +44,7 @@ async function loadIndex(): Promise<void> {
     const index = await loadEnglishVocabularyIndex(group.indexPath);
     if (!disposed) indexes.value[group.id] = index;
   } catch {
-    if (generation === indexGeneration && !disposed) indexError.value = "词条搜索索引加载失败，请重试。";
+    if (generation === indexGeneration && !disposed) indexError.value = "بارگذاری فهرست جستجوی واژه‌ها ناموفق بود؛ لطفاً دوباره تلاش کنید.";
   } finally {
     if (generation === indexGeneration && !disposed) indexLoading.value = false;
   }
@@ -59,9 +59,9 @@ async function loadMenu(): Promise<void> {
     syncGroups(manifest.groups.map(group => group.id));
     const selected = resolveEnglishVocabularyLesson(manifest.groups, selectedLessonId.value);
     if (selected && selected.id !== selectedLessonId.value) rememberLesson(selected.groupId, selected.id);
-    if (!manifest.groups.length) error.value = "词库目录暂无内容，请重试。";
+    if (!manifest.groups.length) error.value = "واژه‌نامه فعلاً خالی است؛ لطفاً دوباره تلاش کنید.";
   } catch {
-    if (!disposed) error.value = "词库目录暂时无法加载，请重试。";
+    if (!disposed) error.value = "فهرست واژه‌نامه موقتاً قابل بارگذاری نیست؛ لطفاً دوباره تلاش کنید.";
   } finally {
     loading.value = false;
   }
@@ -91,7 +91,7 @@ async function selectLesson(lesson: EnglishVocabularyLessonSummary): Promise<voi
     emit("select", vocabularySelection(detail));
     close(true);
   } catch {
-    if (!disposed) lessonError.value = "单元加载失败，请再次选择该单元重试。";
+    if (!disposed) lessonError.value = "بارگذاری درس ناموفق بود؛ لطفاً دوباره درس را انتخاب و تلاش کنید.";
   } finally {
     loadingLessonId.value = "";
   }
@@ -113,29 +113,29 @@ onBeforeUnmount(() => { disposed = true; indexGeneration++; document.removeEvent
 <template>
   <div ref="container" class="nce-dropdown" data-course-dropdown="english-vocabulary" @keydown.esc.stop="close(true)">
     <button ref="trigger" type="button" class="study-button" :class="{ 'nce-button-active': open }" :aria-expanded="open" @click="toggle">
-      英语词汇 <span class="nce-caret" :class="{ 'nce-caret-open': open }" aria-hidden="true">▼</span>
+      واژگان انگلیسی <span class="nce-caret" :class="{ 'nce-caret-open': open }" aria-hidden="true">▼</span>
     </button>
     <div v-if="open" class="nce-panel vocabulary-menu" @click.stop>
-      <p v-if="loading" class="nce-empty" role="status">正在加载词库…</p>
-      <div v-else-if="error" class="nce-empty" role="alert">{{ error }} <button type="button" class="study-button" @click="loadMenu">重试</button></div>
+      <p v-if="loading" class="nce-empty" role="status">در حال بارگذاری واژه‌نامه…</p>
+      <div v-else-if="error" class="nce-empty" role="alert">{{ error }} <button type="button" class="study-button" @click="loadMenu">تلاش مجدد</button></div>
       <template v-else>
-        <label class="vocabulary-book-label">选择词库
-          <select :value="activeGroupId" aria-label="选择词库" class="nce-search vocabulary-book-select" @change="setGroup(($event.target as HTMLSelectElement).value)">
-            <option v-for="group in groups" :key="group.id" :value="group.id">{{ group.title }} · {{ group.wordCount }} 词</option>
+        <label class="vocabulary-book-label">انتخاب واژه‌نامه
+          <select :value="activeGroupId" aria-label="انتخاب واژه‌نامه" class="nce-search vocabulary-book-select" @change="setGroup(($event.target as HTMLSelectElement).value)">
+            <option v-for="group in groups" :key="group.id" :value="group.id">{{ group.title }} · {{ group.wordCount }} واژه</option>
           </select>
         </label>
-        <input v-model="searchQuery" class="nce-search" type="search" aria-label="搜索当前词库的单词或单元编号" placeholder="搜索单词或单元编号…" spellcheck="false">
-        <p v-if="indexLoading" class="vocabulary-menu-note" role="status">正在加载词条搜索…</p>
-        <div v-if="indexError" class="vocabulary-menu-note" role="alert">{{ indexError }} <button type="button" class="study-button" @click="loadIndex">重试</button></div>
+        <input v-model="searchQuery" class="nce-search" type="search" aria-label="جستجوی واژه یا شمارهٔ درس در واژه‌نامهٔ فعلی" placeholder="جستجوی واژه یا شمارهٔ درس…" spellcheck="false">
+        <p v-if="indexLoading" class="vocabulary-menu-note" role="status">در حال بارگذاری جستجوی واژه‌ها…</p>
+        <div v-if="indexError" class="vocabulary-menu-note" role="alert">{{ indexError }} <button type="button" class="study-button" @click="loadIndex">تلاش مجدد</button></div>
         <p v-if="lessonError" class="vocabulary-menu-note" role="alert">{{ lessonError }}</p>
         <div ref="listElement" class="nce-list" @scroll="rememberScroll">
           <button v-for="lesson in filteredLessons" :key="lesson.id" type="button" class="nce-item"
             :class="{ 'nce-item-last-selected': selectedLessonId === lesson.id }" :data-lesson-id="lesson.id"
             :aria-current="selectedLessonId === lesson.id ? 'true' : undefined" :disabled="Boolean(loadingLessonId)" @click="selectLesson(lesson)">
             <span class="nce-num">{{ lesson.unitNo }}</span>
-            <span class="nce-title">{{ lesson.title }}<small class="vocabulary-unit-count">{{ loadingLessonId === lesson.id ? '加载中…' : `${lesson.wordCount} 词` }}</small></span>
+            <span class="nce-title">{{ lesson.title }}<small class="vocabulary-unit-count">{{ loadingLessonId === lesson.id ? 'در حال بارگذاری…' : `${lesson.wordCount} واژه` }}</small></span>
           </button>
-          <p v-if="!filteredLessons.length && !indexLoading && !indexError" class="nce-empty">没有匹配的单元</p>
+          <p v-if="!filteredLessons.length && !indexLoading && !indexError" class="nce-empty">درسی یافت نشد</p>
         </div>
       </template>
     </div>

@@ -21,10 +21,10 @@ const loadingLessonId = ref("");
 
 const activeLevel = computed(() => levels.value.find((level) => level.id === activeGroupId.value) ?? levels.value[0]);
 const levelLabels: Record<string, string> = {
-  phonetics: "国际音标",
-  beginner: "初级",
-  intermediate: "中级",
-  upper: "中高级",
+  phonetics: "آوانگاری بین‌المللی (IPA)",
+  beginner: "مقدماتی",
+  intermediate: "متوسط",
+  upper: "متوسط رو به بالا",
 };
 
 function levelLabel(level: ShuimuLevel): string {
@@ -55,14 +55,14 @@ async function selectLesson(level: ShuimuLevel, lesson: ShuimuLessonSummary): Pr
       course: "shuimu",
       id: lesson.id,
       path: lesson.jsonPath,
-      title: `${level.title} 第 ${lesson.unitNo} 单元 ${lesson.title}`,
+      title: `${level.title} درس ${lesson.unitNo} ${lesson.title}`,
     });
     rememberLesson(level.id, lesson.id);
     emit("select", selection);
     close();
   } catch (error) {
     console.warn("Unable to load Water & Wood English lesson", error);
-    lessonError.value = "课程暂时无法加载";
+    lessonError.value = "درس موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -102,7 +102,7 @@ async function loadManifest(): Promise<void> {
     manifestError.value = "";
   } catch (error) {
     console.warn("Unable to load Water & Wood English manifest", error);
-    manifestError.value = "课程目录暂时无法加载";
+    manifestError.value = "فهرست درس‌ها موقتاً قابل بارگذاری نیست";
   }
 }
 
@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
       :class="{ 'nce-button-active': open }"
       @click="toggle"
     >
-      水木英语
+      انگلیسی شویمو
       <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
     </button>
 
@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
         v-model="searchQuery"
         type="text"
         class="nce-search"
-        placeholder="搜索水木课程..."
+        placeholder="جستجوی درس‌های شویمو…"
         spellcheck="false"
         @click.stop
         @input="lessonError = ''"
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
           <span class="nce-title">{{ lesson.title }}</span>
         </button>
         <p v-if="filteredLessons.length === 0" class="nce-empty">
-          {{ levels.length ? "没有匹配的课程" : "正在加载课程..." }}
+          {{ levels.length ? "درسی یافت نشد" : "در حال بارگذاری درس‌ها…" }}
         </p>
       </div>
     </div>

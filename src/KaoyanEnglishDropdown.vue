@@ -47,7 +47,7 @@ async function selectLesson(group: KaoyanEnglishGroup, lesson: KaoyanEnglishLess
     close();
   } catch (error) {
     console.warn("Unable to load Kaoyan English paper", error);
-    errorMessage.value = "考研英语真题暂时无法加载";
+    errorMessage.value = "برگه‌های آزمون کنکور ارشد موقتاً قابل بارگذاری نیست";
   } finally {
     loadingLessonId.value = "";
   }
@@ -60,7 +60,7 @@ onMounted(() => {
   document.addEventListener("mousedown", handleClickOutside);
   void loadKaoyanEnglishManifest().then((manifest) => { groups.value = manifest.groups; syncGroups(manifest.groups.map((group) => group.id)); }).catch((error: unknown) => {
     console.warn("Unable to load Kaoyan English manifest", error);
-    errorMessage.value = "考研英语目录暂时无法加载";
+    errorMessage.value = "فهرست کنکور ارشد موقتاً قابل بارگذاری نیست";
   });
 });
 onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutside));
@@ -69,7 +69,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
 <template>
   <div class="nce-dropdown" data-course-dropdown="kaoyan-english">
     <button type="button" class="study-button" :class="{ 'nce-button-active': open }" :aria-expanded="open" @click="toggle">
-      考研英语 <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
+      انگلیسی کنکور ارشد <span class="nce-caret" :class="{ 'nce-caret-open': open }">▼</span>
     </button>
     <div v-if="open" class="nce-panel" @click.stop>
       <div class="nce-book-tabs">
@@ -77,14 +77,14 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", handleClickOutsi
           {{ group.title }} <span class="nce-book-tab-count">{{ group.lessonCount }}</span>
         </button>
       </div>
-      <input v-model="searchQuery" type="search" class="nce-search" placeholder="搜索年份..." spellcheck="false" @click.stop>
+      <input v-model="searchQuery" type="search" class="nce-search" placeholder="جستجوی سال…" spellcheck="false" @click.stop>
       <div ref="listElement" class="nce-list" @scroll="rememberScroll">
         <p v-if="errorMessage" class="nce-empty">{{ errorMessage }}</p>
         <button v-for="lesson in filteredLessons" :key="lesson.id" type="button" class="nce-item" :class="{ 'nce-item-last-selected': selectedLessonId === lesson.id }" :data-lesson-id="lesson.id" :aria-current="selectedLessonId === lesson.id ? 'true' : undefined" :disabled="Boolean(loadingLessonId)" @click="selectLesson(activeGroup, lesson)">
           <span class="nce-num">{{ lesson.year }}</span>
-          <span class="nce-title">{{ lesson.title }}<small> · {{ lesson.pageCount }} 页</small></span>
+          <span class="nce-title">{{ lesson.title }}<small> · {{ lesson.pageCount }} صفحه</small></span>
         </button>
-        <p v-if="!errorMessage && filteredLessons.length === 0" class="nce-empty">{{ groups.length ? "没有匹配的年份" : "正在加载考研英语目录..." }}</p>
+        <p v-if="!errorMessage && filteredLessons.length === 0" class="nce-empty">{{ groups.length ? "سالی یافت نشد" : "در حال بارگذاری فهرست کنکور ارشد…" }}</p>
       </div>
     </div>
   </div>
